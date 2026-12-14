@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Divjot Purewal Portfolio</title>
+<meta name="claude:search" content="Personal engineering portfolio of a mechanical engineering student. Visitors scroll through project case studies with CAD renders, FEA and CFD results, photos and short videos, each with design-choice notes. Clean, image-led layout with galleries and metric callouts. Also known as a resume site or project showcase.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE personal engineering portfolio, confident and exact, recruiter-scannable
+   IDEA an engineering drawing sheet: blueprint field, title block, measured vs simulated tags, case-study chapters
+   PICTURE a four-gear spur train drawn in blueprint line, meshing live: simulate, design, build, test
+   COLOUR cobalt blueprint field, white sheet, black ink, pale cobalt zones, one orange accent
+   TYPE Space Grotesk 600 display + Inter text
+   LAYOUT laptop: name left, gear train right inside a full-bleed cobalt field; phone: name, gears, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d12,#e9edff);--mut:light-dark(#4a5164,#a3acc8);--co:light-dark(#1240e0,#5b7cff);--bp:light-dark(#1240e0,#0e2a9e);--pale:light-dark(#eef2ff,#121a35);--line:light-dark(#d5dcf5,#232c4d);--card:light-dark(#ffffff,#0f1426);--or:#ff5a1f}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,52px)}
+h3{font-size:clamp(26px,3vw,36px)}
+h4{font-size:20px;margin-bottom:8px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(32px,4.5vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+#bar{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--or);transform-origin:0 50%;transform:scaleX(0);z-index:60}
+nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:none}
+.logo{font:700 20px "Space Grotesk",sans-serif;text-decoration:none;display:grid;place-items:center;width:40px;height:40px;border:2px solid var(--ink);border-radius:50%;flex:none}
+.links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.links a{flex:none;text-decoration:none;padding:8px 12px;border-radius:999px;font-size:15px;color:var(--mut);transition:color .2s,background .2s}
+.links a:hover,.links a.on{color:var(--ink);background:var(--pale)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:2px solid currentColor;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .2s,color .2s;white-space:nowrap}
+.btn.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:focus-visible,.chip:focus-visible,.links a:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+/* hero */
+.hero{background:var(--bp);color:#fff;position:relative;overflow:hidden;--ink:#fff}
+.hero::before{content:"";position:absolute;inset:-40px;background-image:linear-gradient(#ffffff14 1px,transparent 1px),linear-gradient(90deg,#ffffff14 1px,transparent 1px),linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px;transform:translateY(var(--gy,0px))}
+.hero .wrap{position:relative;padding-inline:max(5vw,16px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;min-height:min(calc(100svh - 61px),740px);padding-block:32px}
+.name{font-size:clamp(52px,8.6vw,118px);line-height:.95}
+.name .ch{display:inline-block;opacity:0;transform:translateY(.5em) rotate(6deg);animation:up .8s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*35ms + .15s)}
+@keyframes up{to{opacity:1;transform:none}}
+.role{font:600 clamp(20px,2.4vw,28px) "Space Grotesk",sans-serif;margin:22px 0 14px;min-height:1.3em}
+.role b{border-right:3px solid var(--or);padding-right:4px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{border-color:transparent}}
+.lede{font-size:17px;max-width:34em;color:#dfe6ff;margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero .btn.solid{background:#fff;color:#1240e0;border-color:#fff}
+.hero .btn:hover{transform:translateY(-3px)}
+.draw{position:relative}
+.draw svg{width:100%;height:auto;display:block;overflow:visible}
+.draw svg text{font:600 15px "Space Grotesk",Inter,sans-serif;fill:#fff}
+.ln{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:1;stroke-dashoffset:1;animation:ink 2.4s cubic-bezier(.6,0,.2,1) forwards}
+.thin{stroke-width:1.2;opacity:.85}
+@keyframes ink{to{stroke-dashoffset:0}}
+.cl{fill:none;stroke:#fff;stroke-width:1;opacity:.45;stroke-dasharray:14 5 3 5}
+.hub{fill:var(--bp);stroke:#fff;stroke-width:1.5}
+.fade{opacity:0;animation:fi .8s ease forwards;animation-delay:1.6s}
+@keyframes fi{to{opacity:1}}
+.tblock{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1.5px solid #ffffffb0;font-size:13px;margin-top:10px}
+.tblock div{padding:7px 10px;border:.75px solid #ffffff60}
+.tblock span{display:block;color:#b8c6ff;font-size:13px}
+.scrollcue{position:absolute;left:50%;bottom:18px;width:26px;height:42px;border:2px solid #ffffffa0;border-radius:14px;transform:translateX(-50%)}
+.scrollcue::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:cue 1.6s ease-in-out infinite}
+@keyframes cue{60%{transform:translateY(14px);opacity:0}100%{opacity:0}}
+/* about */
+.about p{font-size:17px;max-width:38em}
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:16px;margin-top:24px;font-size:15px}
+.edu b{display:block;font:600 22px "Space Grotesk",sans-serif;color:var(--co)}
+/* stats */
+.stats{background:var(--pale);border-block:1px solid var(--line)}
+.sgrid{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 20px;flex:0 0 calc((100% - 48px)/5)}
+.num{font:600 clamp(36px,4vw,48px)/1 "Space Grotesk",sans-serif;color:var(--co);white-space:nowrap}
+.stat p{margin:8px 0 10px;font-size:15px}
+.stat .src{margin-top:6px;font:600 12px "Space Grotesk",Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;border:1.5px solid var(--co);color:var(--co);white-space:nowrap;vertical-align:1px}
+.tag.m{background:var(--co);color:var(--bg)}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 18px;align-items:center;margin-top:16px;font-size:14px;color:var(--mut)}
+/* lens */
+.lens{position:sticky;top:61px;z-index:40;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.lens .wrap{display:flex;gap:8px;align-items:center;overflow-x:auto;scrollbar-width:none}
+.lens .wrap>span{flex:none;font-size:14px;color:var(--mut);margin-right:4px}
+.chip{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer;transition:all .2s}
+.chip:hover{border-color:var(--co)}
+.chip[aria-pressed=true]{background:var(--co);border-color:var(--co);color:#fff}
+[data-t]{transition:opacity .35s}
+body[data-f=sim] [data-t]:not([data-t~=sim]),body[data-f=des] [data-t]:not([data-t~=des]),body[data-f=man] [data-t]:not([data-t~=man]),body[data-f=rob] [data-t]:not([data-t~=rob]){opacity:.2}
+/* section heads */
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:clamp(20px,2.5vw,32px)}
+.head p{margin:0;color:var(--mut);font-size:17px;max-width:36em}
+/* cases */
+.tl{position:relative;padding-left:40px}
+.tl::before,.tl::after{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tl::after{background:var(--co);transform-origin:top;transform:scaleY(var(--p,0))}
+.case{position:relative;padding-bottom:clamp(28px,3.5vw,48px)}
+.tl .case::before{content:"";position:absolute;left:-40px;top:8px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:3px solid var(--co);z-index:1}
+.chead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-items:start;margin-bottom:12px}
+.when{font-size:14px;color:var(--mut);white-space:nowrap;margin-bottom:6px}
+.org{color:var(--co);font-weight:600;margin:8px 0 0}
+.ctx{margin:0;font-size:17px}
+.mets{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:16px 0 4px}
+.met{flex:0 0 calc((100% - 30px)/4)}
+.met{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card)}
+.met b{display:block;font:600 28px/1.1 "Space Grotesk",sans-serif;color:var(--co);white-space:nowrap}
+.met small{display:block;font-size:13px;color:var(--mut);margin:4px 0 6px;line-height:1.35}
+.met .tag{font-size:12px;padding:0 8px}
+.chap{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding-block:20px;border-top:1px solid var(--line);align-items:start}
+.chap p{margin:0 0 10px}
+.chap ul{margin:0 0 10px;padding-left:20px}
+.chap li{margin-bottom:6px}
+.chap li::marker{color:var(--co)}
+.how{font-size:14px;color:var(--mut)}
+.shots{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.shots>*{flex:0 0 calc((100% - 36px)/4)}
+
+.slot{margin:0;position:relative;aspect-ratio:1;border:2px dashed color-mix(in srgb,var(--co) 45%,transparent);border-radius:14px;background:repeating-linear-gradient(135deg,transparent 0 14px,color-mix(in srgb,var(--co) 5%,transparent) 14px 15px),var(--pale);display:flex;flex-direction:column;justify-content:flex-end;padding:12px;font-size:13px;line-height:1.35;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.chap>div:first-child{max-width:82ch}
+.slot::before{content:"";position:absolute;left:50%;top:42%;width:34px;height:34px;margin:-17px;border:2px solid var(--co);border-radius:50%;opacity:.5;background:linear-gradient(var(--co),var(--co)) center/2px 50px no-repeat,linear-gradient(var(--co),var(--co)) center/50px 2px no-repeat;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.slot span{color:var(--co);font-weight:600}
+.slot:hover{transform:translateY(-4px);border-color:var(--co)}
+.slot:hover::before{transform:rotate(90deg)}
+.shot{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.shot img{display:block;width:100%;aspect-ratio:1;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+
+
+.shot figcaption{font-size:13px;padding:8px 12px;border-top:1px solid var(--line);background:var(--card);color:var(--mut)}
+.shot.v2{grid-column:span 2}
+.shot video{display:block;width:100%;height:auto;background:#fff}
+.carw{grid-column:1/-1}
+.car{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding-bottom:6px}
+.car>figure{margin:0;flex:0 0 calc((100% - 36px)/4);scroll-snap-align:start;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.car img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.car figcaption{font-size:13px;padding:8px 12px;border-top:1px solid var(--line);background:var(--card);color:var(--mut)}
+.carnav{display:flex;gap:8px;justify-content:flex-end;align-items:center;margin-top:8px}
+.tgl{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;margin-top:12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer;transition:border-color .2s,background .2s}
+.tgl:hover{border-color:var(--co)}
+.tgl:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.tgl svg{width:14px;height:14px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.closed .tgl svg{transform:rotate(-90deg)}
+.cbody{display:grid;grid-template-rows:1fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
+.cbody>div{overflow:hidden;min-height:0}
+.closed .cbody{grid-template-rows:0fr}
+.shot,.car>figure{overflow:hidden}
+.shot img,.car img{cursor:zoom-in;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.shot:hover img,.car>figure:hover img{transform:scale(1.06)}
+.shot figcaption,.car figcaption{position:relative;z-index:1}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(6,10,30,.92);display:grid;grid-template-rows:minmax(0,1fr) auto;opacity:0;pointer-events:none;transition:opacity .25s}
+.lb.on{opacity:1;pointer-events:auto}
+.lb .st{display:flex;align-items:center;justify-content:center;padding:56px 68px 8px;min-height:0;overflow:hidden}
+.lb img{width:auto;height:auto;max-width:calc(100vw - 136px);max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);object-fit:contain;border-radius:8px;background:#fff;transform:scale(.94);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.lb.on img{transform:none}
+.lb .cap{color:#e9edff;text-align:center;font-size:15px;padding:10px 16px 20px}
+.lb .cap span{color:#a3acc8;margin-left:10px;font-size:13px}
+.lb button{position:absolute;width:48px;height:48px;border-radius:50%;border:1.5px solid #ffffff50;background:#ffffff14;color:#fff;font-size:20px;cursor:pointer}
+.lb button:hover{background:#ffffff30}
+.lb button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.lb .x{top:14px;right:14px}.lb .pv{left:12px;top:50%;transform:translateY(-50%)}.lb .nx{right:12px;top:50%;transform:translateY(-50%)}
+@media(max-width:600px){.car>figure.v2{flex-basis:calc(100%)}.lb img{max-width:calc(100vw - 16px);max-height:calc(100dvh - 210px)}.lb .st{padding:56px 8px 8px}.lb .pv,.lb .nx{top:auto;bottom:12px;transform:none}}
+.allbar{display:flex;justify-content:flex-end;margin:-8px 0 12px}
+.cnt{font-size:13px;color:var(--mut);margin-right:auto}
+.sub{font:600 15px Inter,sans-serif;margin:6px 0 8px;color:var(--mut)}
+.bars{display:grid;gap:6px;margin:6px 0 4px;max-width:760px}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:14px}
+.bar .tr{position:relative;height:22px;background:var(--pale);border-radius:4px;overflow:hidden}
+.bar .a,.bar .b{position:absolute;left:0;height:11px;border-radius:0 3px 3px 0}
+.bar .a{top:0;background:var(--co)}.bar .b{bottom:0;background:color-mix(in srgb,var(--co) 40%,transparent)}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar .yl{position:absolute;top:0;bottom:0;width:2px;background:var(--or)}
+.keyrow{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mut);margin-top:4px}
+.keyrow i{display:inline-block;width:12px;height:10px;border-radius:2px;margin-right:6px}
+.slist{margin:4px 0 10px;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19em),1fr));gap:8px}
+.slist li{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px;background:var(--card);margin:0}
+.slist li::marker{content:""}
+.slist b{display:block}
+.slist span{color:var(--mut);font-size:14px}
+.cb{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
+.cb:hover{border-color:var(--co)}
+.cb[hidden]{display:none}
+.car.fit{justify-content:center}
+.car>figure.v2{flex-basis:calc((100% - 36px)/2 + 12px)}
+.car video{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#fff}
+.shot video{aspect-ratio:1;object-fit:cover}
+.car>figure.v2 video{aspect-ratio:2.09}
+.shot.v2::after,.car>figure.v2::after{aspect-ratio:2.09}
+.wide{grid-template-columns:minmax(0,1fr)}
+.chap.txt{grid-template-columns:minmax(0,1fr)}.chap.txt>div{max-width:82ch}.chap.txt h4{column-span:all}
+
+.about .head2{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center}
+.hs{width:clamp(170px,23vw,300px);aspect-ratio:4/5;border-radius:18px;object-fit:cover;border:4px solid var(--co);display:block}
+.todo{border-left:3px solid var(--or);background:color-mix(in srgb,var(--or) 9%,transparent);padding:8px 12px;border-radius:0 8px 8px 0;font-size:14px;margin:12px 0 0}
+.todo b{color:var(--or)}
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.stack span{font-size:13px;padding:3px 10px;border-radius:6px;background:var(--pale);border:1px solid var(--line)}
+/* projects */
+.projects{background:var(--pale)}
+.projects .case{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,2.6vw,32px);margin-bottom:clamp(14px,2vw,22px)}
+.projects .chap:last-child{padding-bottom:0}
+.classroom .case{background:var(--pale);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,2.6vw,32px);margin-bottom:clamp(14px,2vw,22px)}
+.classroom .chap:last-child{padding-bottom:0}
+.flow{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:4px 0 2px;counter-reset:fs}
+.flow div{position:relative;flex:1 1 150px;max-width:210px;background:var(--bp);color:#fff;border-radius:14px;padding:12px 14px 12px}
+.flow div::before{counter-increment:fs;content:counter(fs);display:block;font:600 12px "Space Grotesk",Inter,sans-serif;opacity:.7;letter-spacing:.08em}
+.flow b{display:block;font:600 15px "Space Grotesk",Inter,sans-serif}
+.flow small{display:block;font-size:13px;opacity:.85;margin-top:2px}
+.flow div:not(:last-child)::after{content:"→";position:absolute;right:-11px;top:50%;transform:translateY(-50%);color:var(--or);font-weight:700;z-index:1}
+.mt{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 12px;background:var(--card);border-radius:12px;overflow:hidden}.mt th,.mt td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line)}@media(max-width:640px){.mt{display:block;overflow-x:auto;white-space:nowrap}}.mt th{font:600 13px "Space Grotesk",Inter,sans-serif;color:var(--co)}
+.classroom .stack span{background:var(--card)}
+.classroom ul{margin:6px 0 10px;padding-left:20px}.classroom li{margin:6px 0}
+.eqg{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:6px}
+.eq{flex:1 1 220px;max-width:340px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.eq h5{margin:0 0 4px;font:600 15px "Space Grotesk",Inter,sans-serif;color:var(--co)}
+.eq p{margin:0;font-size:14px;color:var(--mut)}
+/* skills */
+.marq{overflow:hidden;border-block:1px solid var(--line);padding:14px 0;margin-bottom:28px;-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.mtrack{display:flex;gap:40px;width:max-content;animation:mq 38s linear infinite;font:600 clamp(24px,3vw,36px) "Space Grotesk",sans-serif}
+.mtrack span:nth-child(3n+2){color:var(--co)}
+.marq:hover .mtrack{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.kgrid{display:flex;flex-wrap:wrap;justify-content:center;gap:20px}
+.kgrid>.kcol{flex:1 1 17em;max-width:calc((100% - 40px)/3)}
+@media(max-width:900px){.kgrid>.kcol{max-width:calc((100% - 20px)/2)}}@media(max-width:600px){.kgrid>.kcol{max-width:100%}}
+.kcol{border-top:3px solid var(--co);padding-top:16px}
+.kcol h4{margin-bottom:12px}
+.kcol .stack{margin:0}
+/* contact */
+.contact{background:var(--bp);color:#fff;--ink:#fff}
+.contact h2{font-size:clamp(40px,7vw,88px);max-width:14ch}
+.contact .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.contact .btn.solid{background:#fff;color:#1240e0;border-color:#fff}
+.contact p{color:#dfe6ff;font-size:17px;max-width:34em;margin:20px 0 0}
+footer{background:var(--bp);color:#b8c6ff;font-size:14px;padding:20px max(5vw,16px);border-top:1px solid #ffffff30}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+/* reveal */
+.js .rv{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.js .rv.in[data-t]{transition:opacity .35s,transform .9s cubic-bezier(.2,.8,.2,1)}
+@media(max-width:900px){.car>figure.v2{flex-basis:calc((100% - 24px)/3*2 + 12px)}.shots>*{flex-basis:calc((100% - 24px)/3)}.car>figure{flex-basis:calc((100% - 24px)/3)}.hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0;padding-block:36px 72px}.draw{max-width:520px;width:100%;margin:0 auto}.chead,.chap,.about .wrap,.head{grid-template-columns:minmax(0,1fr)}.about .slot{max-width:360px}}
+@media(max-width:600px){.shots>*{flex-basis:calc((100% - 12px)/2)}.car>figure{flex-basis:calc((100% - 12px)/2)}.bar{grid-template-columns:6.5em minmax(0,1fr) 3em;font-size:13px}.about .head2{grid-template-columns:minmax(0,1fr)}.tl{padding-left:28px}.tl .case::before{left:-28px;width:16px;height:16px}.tl::before,.tl::after{left:6px}nav .btn{display:none}.about .slot{aspect-ratio:1}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.ln{stroke-dashoffset:0}.fade,.name .ch{opacity:1;transform:none}.js .rv{opacity:1;transform:none}}
+
+/* light table: every gallery sits on a blueprint board, tiles pinned like prints */
+.carw,.shots{position:relative;padding:18px 18px 14px;border-radius:18px;background-color:var(--bp);background-image:linear-gradient(#ffffff1c 1px,transparent 1px),linear-gradient(90deg,#ffffff1c 1px,transparent 1px),linear-gradient(#ffffff0b 1px,transparent 1px),linear-gradient(90deg,#ffffff0b 1px,transparent 1px);background-size:96px 96px,96px 96px,24px 24px,24px 24px;background-position:-1px -1px;box-shadow:inset 0 0 0 1px #ffffff22,0 18px 40px -28px color-mix(in srgb,var(--bp) 80%,#000)}
+.shots{padding-bottom:18px}
+.shot,.car>figure{border:6px solid #fff;border-radius:10px;background:#fff;box-shadow:0 1px 0 #ffffff40 inset,0 14px 26px -14px rgba(0,8,60,.75);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s;position:relative}
+.shot figcaption,.car figcaption{background:#fff;color:#1a1d26;border-top:0;font-size:13px;padding:8px 12px}
+.shot::after,.car>figure::after{content:"";position:absolute;inset:8px 8px auto 8px;aspect-ratio:1;max-height:calc(100% - 16px);pointer-events:none;z-index:2;opacity:0;transform:scale(1.06);transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1);
+background:linear-gradient(var(--or),var(--or)) top left/18px 3px no-repeat,linear-gradient(var(--or),var(--or)) top left/3px 18px no-repeat,linear-gradient(var(--or),var(--or)) top right/18px 3px no-repeat,linear-gradient(var(--or),var(--or)) top right/3px 18px no-repeat,linear-gradient(var(--or),var(--or)) bottom left/18px 3px no-repeat,linear-gradient(var(--or),var(--or)) bottom left/3px 18px no-repeat,linear-gradient(var(--or),var(--or)) bottom right/18px 3px no-repeat,linear-gradient(var(--or),var(--or)) bottom right/3px 18px no-repeat}
+.shot:hover,.car>figure:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 1px 0 #ffffff40 inset,0 26px 36px -16px rgba(0,8,60,.85)}
+.car>figure:nth-child(even):hover,.shot:nth-child(even):hover{transform:translateY(-6px) rotate(.6deg)}
+.shot:hover::after,.car>figure:hover::after{opacity:1;transform:none}
+.car{padding:8px 4px 10px;margin:-8px -4px 0;scrollbar-color:#ffffff60 transparent}
+.carnav .cnt{color:#cdd6ff}
+.carnav .cb{background:#ffffff14;border-color:#ffffff55;color:#fff}
+.carnav .cb:hover{background:#fff;color:#1240e0;border-color:#fff}
+.carw .slot,.shots .slot{background:repeating-linear-gradient(135deg,transparent 0 14px,#ffffff10 14px 15px),#ffffff12;border-color:#ffffff70;color:#e6ebff}
+.carw .slot span,.shots .slot span{color:#fff}
+.carw .slot::before,.shots .slot::before{border-color:#fff;background:linear-gradient(#fff,#fff) center/2px 50px no-repeat,linear-gradient(#fff,#fff) center/50px 2px no-repeat}
+.sub{display:flex;align-items:center;gap:10px}
+.sub::before{content:"";width:22px;height:2px;background:var(--or)}
+@media(prefers-reduced-motion:reduce){.shot:hover,.car>figure:hover{transform:none}}
+.shot img,.shot video,.car img,.car video{border-radius:5px}
+.shot figcaption,.car figcaption{padding:8px 6px 4px}
+
+.dc{margin:14px 0 6px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+.dc summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px;font:600 18px "Space Grotesk",Inter,sans-serif;border-left:4px solid var(--or)}
+.dc summary::-webkit-details-marker{display:none}
+.dc summary small{font:500 14px Inter,sans-serif;color:var(--mut)}
+.dc summary:hover{background:var(--pale)}
+.dc summary:focus-visible{outline:3px solid var(--or);outline-offset:-3px}
+.dcplus{position:relative;width:22px;height:22px;border-radius:50%;background:var(--co);flex:none;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.dcplus::before,.dcplus::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:2px;margin:-1px -5px;background:#fff}
+.dcplus::after{transform:rotate(90deg);transition:transform .35s}
+.dc[open] .dcplus{transform:rotate(180deg)}
+.dc[open] .dcplus::after{transform:rotate(0)}
+.dcg{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:14px;padding:4px 18px 18px;animation:dcin .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes dcin{from{opacity:0;transform:translateY(-8px)}}
+.dcc{background:var(--pale);border-radius:12px;padding:14px 16px;border-top:3px solid var(--co);flex:0 1 calc((100% - 28px)/3);min-width:min(100%,260px)}
+.dcc h5{margin:0 0 8px;font:600 16px "Space Grotesk",Inter,sans-serif;color:var(--co)}
+.dcc ul{margin:0;padding-left:18px;font-size:15px;line-height:1.5}
+.dcc li{margin-bottom:10px}
+.dcc li:last-child{margin-bottom:0}
+@media(max-width:900px){.dcc{flex-basis:calc((100% - 14px)/2)}}
+@media(max-width:600px){.dcc{flex-basis:100%}}
+.dcc li::marker{color:var(--co)}
+@media(max-width:1100px){.stat{flex-basis:calc((100% - 24px)/3)}}
+@media(max-width:900px){.met{flex-basis:calc((100% - 10px)/2)}}
+@media(max-width:600px){.stat{flex-basis:calc((100% - 12px)/2)}}
+@media(max-width:380px){.stat,.met{flex-basis:100%}}
+.nda{margin:14px 0 6px;padding:10px 14px;border-left:3px solid var(--or);background:color-mix(in srgb,var(--or) 9%,transparent);border-radius:0 8px 8px 0;font-size:15px}
+
+.chead.hp{grid-template-columns:minmax(180px,260px) minmax(0,1fr) minmax(0,1.15fr);grid-template-areas:"pl ti cx";align-items:center;gap:16px 32px}
+.chead.hp>div:first-child{grid-area:ti}.chead.hp>.ctx{grid-area:cx}.chead.hp>.cplate{grid-area:pl}
+.cplate{margin:0;position:relative;border-radius:12px;overflow:hidden;aspect-ratio:3/2;box-shadow:0 12px 24px -14px rgba(0,8,60,.6);border:1px solid #ffffff30;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.cplate img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.case:hover .cplate img{transform:scale(1.04)}
+.cplate figcaption{position:absolute;left:10px;bottom:8px;font:600 10.5px "Space Grotesk",Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:#0a1f8f99;padding:3px 7px;border-radius:4px;border:1px solid #ffffff40}
+@media(max-width:900px){.chead.hp{grid-template-columns:minmax(150px,220px) minmax(0,1fr);grid-template-areas:"pl ti" "cx cx"}}
+@media(max-width:560px){.chead.hp{grid-template-columns:1fr;grid-template-areas:"pl" "ti" "cx"}}
+#experience .case{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,2.6vw,32px)!important;margin-bottom:clamp(14px,2vw,22px)}
+
+.projects .tl .case::before{background:var(--pale)}
+
+.courses{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}.courses h4{margin:0 0 10px;font:600 13px "Space Grotesk",Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--co)}.courses .stack{margin:0}.courses .stack span{background:var(--card);font-size:14px;padding:5px 12px}
+
+.shots>.wide{flex-basis:calc((100% - 12px)/2)!important}.shots .wide video{aspect-ratio:16/9;object-fit:cover}.shots>.wide::after{aspect-ratio:16/9}
+
+.case{scroll-margin-top:140px}.tglbw{display:flex;justify-content:center;padding-top:18px}.tglb svg{transform:rotate(180deg)!important}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Back to top">D</a>
+    <div class="links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#classroom">Classroom</a>
+      <a href="#skills">Skills</a>
+      <a href="#impact">Impact</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a class="btn solid" href="Divjot_Purewal_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="htxt">
+      <h1 class="name" id="name">Divjot Purewal</h1>
+      <p class="role">I work in <b id="role">simulation</b></p>
+      <p class="lede">Mechanical engineering student at UC Davis, class of 2028. I run the CFD and FEA, design the part, build it, then test whether the numbers held up. Currently a mechanical engineering intern at Cavelle Energy and an undergraduate researcher in the Cyber Human Physical Systems Lab.</p>
+      <div class="cta">
+        <a class="btn solid" href="#projects">See projects</a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <div class="draw" id="draw">
+      <svg id="gears" viewBox="0 0 640 560" role="img" aria-label="Animated blueprint of four meshing spur gears labeled simulate, design, build and test"></svg>
+      <div class="tblock fade">
+        <div><span>Name</span>Divjot Purewal</div>
+        <div><span>Program</span>B.S. Mechanical Engineering</div>
+        <div><span>School</span>UC Davis, class of 2028</div>
+        <div><span>GPA</span>3.6 / 4.0</div>
+      </div>
+    </div>
+  </div>
+  <div class="scrollcue" aria-hidden="true"></div>
+</header>
+
+<section class="band about" id="about" style="padding-block:clamp(28px,4vw,52px)">
+  <div class="wrap" style="display:block">
+    <div class="head2 rv">
+      <img class="hs" src="img/headshot.jpg" alt="Divjot Purewal">
+      <div>
+        <h2>About me</h2>
+        <p style="margin:12px 0 8px">I love the moment an idea turns into something I can hold. I'm a mechanical engineering student at UC Davis, and my favorite part of any project is the loop of sketching a concept, building it in CAD, prototyping it fast, finding what breaks, and making it better.</p>
+        <p style="margin:0 0 8px">Whether it's a printed bracket, a machined part or a full robot, I'd rather test a rough version tomorrow than perfect a drawing for a month. Every prototype teaches me something the model couldn't, and that's what keeps me building. I'm aiming for aerospace and robotics, where that mindset matters most.</p>
+        <div class="edu" style="margin-top:14px">
+          <div><b>UC Davis</b>B.S. Mechanical Engineering, Sep 2024 to Jun 2028</div>
+          <div><b>3.6 GPA</b>Cumulative, on a 4.0 scale</div>
+        </div>
+        <div class="courses"><h4>Relevant coursework</h4><div class="stack"><span>Statics</span><span>Dynamics</span><span>Thermodynamics</span><span>Fluid Mechanics</span><span>Mechanics of Materials</span><span>Properties of Materials</span><span>Circuits</span><span>Manufacturing Processes</span><span>Engineering Design</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<div class="lens" role="toolbar" aria-label="Filter work by discipline">
+  <div class="wrap">
+    <span>View my work as</span>
+    <button class="chip" aria-pressed="true" data-f="all">Everything</button>
+    <button class="chip" aria-pressed="false" data-f="sim">Simulation</button>
+    <button class="chip" aria-pressed="false" data-f="des">Mechanical design</button>
+    <button class="chip" aria-pressed="false" data-f="man">Manufacturing</button>
+    <button class="chip" aria-pressed="false" data-f="rob">Robotics and hardware</button>
+  </div>
+</div>
+
+<section class="band" id="experience">
+  <div class="wrap">
+    <div class="head rv"><h2>Experience</h2><p>Industry, research and club roles where I owned the analysis and the hardware. Pick a discipline above to highlight just that work.</p></div>
+    <div class="allbar"><button class="tgl" id="xpAll" type="button">Expand all</button></div>
+    <div class="tl" id="tl">
+
+<!-- CHPS -->
+      <article class="case">
+        <div class="chead hp rv">
+          <div><div class="when">Jun 2026 to present</div><h3>Undergraduate Researcher</h3><div class="org">Cyber Human Physical Systems Lab, UC Davis</div></div>
+          <p class="ctx">Redesigning a six-sample airborne DNA collector used in bat caves. Instead of one long sample, it takes several time-separated samples so the lab can track bat activity and viral signals over time. Deployment in a real cave showed where corrosion starts, which set the goals for my redesign.</p>
+        <figure class="cplate" aria-hidden="true"><img src="img/plate/chps-cad.jpg" alt="" loading="lazy"><figcaption>FIG 01 · Air sampler</figcaption></figure></div>
+        <div class="mets rv">
+          <div class="met"><b>−20%</b><small>Enclosure volume</small><span class="tag m">Measured</span></div>
+          <div class="met"><b>−30%</b><small>Assembly weight</small><span class="tag m">Measured</span></div>
+          <div class="met"><b>+50%</b><small>Liquid collected in cups</small><span class="tag m">Measured</span></div>
+          <div class="met"><b>~90%</b><small>Lower corrosion rate</small><span class="tag">Simulated</span></div>
+        </div>
+      <details class="dc">
+        <summary><span class="dcplus" aria-hidden="true"></span>Design choices<small>Requirements, materials, CAD, mechanisms, DFM</small></summary>
+        <div class="dcg"><div class="dcc"><h5>Problem framing</h5><ul><li><b>Root cause before redesign.</b> Corrosion on the first deployment pointed to moisture, not structure, so I modeled where water gets in before touching the CAD. The leak paths in the Fluent model came straight from where the original unit corroded.</li><li><b>Requirements I designed to.</b> Survive near-100% humidity for a full deployment, stay carryable into a cave, keep the six time-separated samples isolated, and be serviceable by a researcher with no tools beyond a screwdriver.</li></ul></div><div class="dcc"><h5>Materials</h5><ul><li><b>Keep aluminum, control the environment.</b> Stainless would resist corrosion but roughly triples the density. Aluminum keeps the unit portable and machinable, so the better move was cutting humidity inside the enclosure, which the corrosion model showed takes the rate from ISO C2 to C3 down to negligible.</li><li><b>Lower-permeability sealant.</b> Diffusion straight through the sealant was one of the modeled paths. Swapping to a lower-permeability compound attacks that path with zero geometry changes or added parts.</li><li><b>Silica desiccant, not powered drying.</b> A heater, or a fan running nonstop, would drain the battery during a long deployment. Silica does the drying, the blower only runs about a minute at a time to push bay air through it, and the beads can be dried between trips.</li></ul></div><div class="dcc"><h5>CAD and packaging</h5><ul><li><b>Battery moved outside the sealed bay.</b> The battery was the largest single volume and the part swapped most often. Moving it out cut sealed volume 20%, which means less air to keep dry, and battery swaps no longer break the seal.</li><li><b>Topology-guided lightweighting.</b> I ran static, modal and vibration FEA for gravity, cave pressure, car transport and air transport, then removed material only where von Mises stress stayed low in every case. Checking modal results kept natural frequencies away from transport vibration after the cuts.</li><li><b>Fewer leak paths by design.</b> Every fastener through the wall is a potential leak. Consolidating access into one gasketed door replaced several sealed penetrations with a single, controlled seal line.</li></ul></div><div class="dcc"><h5>Mechanisms</h5><ul><li><b>Gasketed service door.</b> A screwed panel seals differently each time it is tightened. A door with a captured gasket compresses to the same squeeze every close, so the seal is repeatable and field service is faster.</li><li><b>Preservative outlet geometry.</b> The original hole was small enough that evaporation at the lip crystallized the preservative and broke the stream into spray. A larger, angled outlet keeps a coherent stream aimed into each cup, which is why delivery rose over 50%.</li></ul></div><div class="dcc"><h5>DFM and assembly</h5><ul><li><b>Print orientation set by load.</b> Printed parts are weakest between layers. I oriented parts so the lateral shear from car and air transport runs along the layers, not across them.</li><li><b>Right process per feature.</b> The outlet was printed for the body, machined where it needed a true bore, and hand-finished at the lip. Each feature got the cheapest process that met its accuracy.</li><li><b>Verified, not assumed.</b> Weight savings were confirmed on a scale and structure with physical tests, so the redesign was validated against hardware rather than the model alone.</li></ul></div></div>
+      </details>
+        <div class="chap rv" data-t="sim">
+          <div><h4>Moisture and corrosion model</h4>
+            <p>This models sealed ingress: the enclosure closed with no drying, sitting in 100% RH air. In ANSYS Fluent I solved transient water-vapor diffusion through the six acrylic panels and the silicone joints, with a custom C UDF that gives each material its own diffusivity and adds random defects along the seal to represent an imperfect bead. Inside humidity climbs from 40% to 81% in 6 days, and the fitted curve (time constant about 4.7 days) passes 95% by day 12. The animation shows how it travels: humidity enters at the panel joints and corners first and spreads inward from there, which lines up with where the deployed unit showed its heaviest corrosion. <span class="tag">Simulated</span></p>
+            <p>I exported the run to Excel and fed the inside humidity into a corrosion estimate built on real aluminum corrosion data (ISO 9223 first-year mass loss by corrosivity category). Sealed with no drying, the bay sits above aluminum's critical humidity indefinitely, which lands it in C2 to C3: up to 0.2 to 0.7 µm of aluminum lost per year.</p>
+            <p>I then sized the silica loop against that ingress using the blower's rated exhaust: a 12 V 5015 radial blower is rated about 4.8 CFM free air, derated to about 1 CFM against the silica bed. One 1-minute run sweeps about 28 L of bay air through the silica and can pull out roughly 0.2 g of water, more than a 30 L bay takes in over a whole day (about 4 mg per liter per day). With removal above ingress, the bay holds below aluminum's critical humidity, so the estimate drops to effectively zero corrosion (ISO C1). <span class="tag">Simulated</span></p>
+            <p>How I set up the silica loop: a closed loop that only recirculates bay air, a radial blower because a packed bed needs static pressure, inlet and return at opposite ends of the bay for cross flow, indicating silica that can be swapped without opening the enclosure, and the blower on a short timed cycle so it barely touches the battery. Hardware is in the drying loop section below.</p></div>
+          <div class="carw"><div class="car" tabindex="0" aria-label="Image gallery"><figure class="shot"><video src="vid/chps-rh-anim.mp4" poster="vid/chps-rh-anim.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Fluent animation of relative humidity spreading inward from the panel joints and corners over a week"></video><figcaption>Fluent: humidity entering at the joints over 7 days</figcaption></figure><figure class="shot"><img src="img/chps-rh-curve.jpg" alt="Fluent result: volume-average RH inside the sealed bay rising from 40% to 81% over 6 days" loading="lazy"><figcaption>Fluent result: sealed-bay RH, 40% to 81% in 6 days</figcaption></figure><figure class="shot"><img src="img/chps-rh-summary-sheet.jpg" alt="Excel summary: curve fit, time constant, hours above critical humidity and projected RH" loading="lazy" style="object-fit:contain"><figcaption>Excel: curve fit and projection from the Fluent data</figcaption></figure><figure class="shot"><img src="img/chps-corrosion-sheet.jpg" alt="Excel corrosion estimate: ISO 9223 aluminum mass loss by category converted to thickness loss" loading="lazy" style="object-fit:contain"><figcaption>Excel: aluminum corrosion from ISO 9223 data</figcaption></figure><figure class="shot"><img src="img/chps-cave-mount.jpg" alt="Deployment in a real cave" loading="lazy" ><figcaption>Deployment in a real cave</figcaption></figure><figure class="shot"><img src="img/chps-field-filters.jpg" alt="Setting up filters for a cave deployment" loading="lazy" ><figcaption>Setting up filters for a cave deployment</figcaption></figure></div><div class="carnav"><span class="cnt">6 items</span><button class="cb" data-d="-1" aria-label="Previous">←</button><button class="cb" data-d="1" aria-label="Next">→</button></div></div>
+        </div>
+        <div class="chap rv" data-t="des">
+          <div><h4>Sealing and service access</h4>
+            <p>Replaced the screw-removal access panel with a gasketed service door, picked a lower-permeability sealant, and designed a silica-based air-cycling system to pull moisture out of the enclosure air. The redesigned collector has been tested in the lab.</p></div>
+          <div class="shots"><figure class="shot"><img src="img/chps-seal.jpg" alt="Seal hardware for field ruggedization" loading="lazy" ><figcaption>Seal hardware for field ruggedization</figcaption></figure><figure class="shot"><img src="img/chps-labtest.jpg" alt="Collector in lab testing" loading="lazy" ><figcaption>Collector in lab testing</figcaption></figure></div>
+        </div>
+        <div class="chap rv" data-t="des">
+          <div><h4>Airtight door and silica drying loop (CAD)</h4>
+            <p>Designed a gasketed, lockable front door that spans nearly the whole lower bay (310 × 118 mm opening), so every sample cup and the carousel can be reached without pulling a panel.</p>
+            <p>Added a closed-loop drying system on the back panel: a small radial blower pulls air from the bay, pushes it through a canister of indicating silica, and returns it dry to the far side of the bay. Both were added to the existing assembly without moving any original part.</p></div>
+          <details class="dc">
+            <summary><span class="dcplus" aria-hidden="true"></span>Design choices<small>Sealing, access, drying loop, integration</small></summary>
+            <div class="dcg"><div class="dcc"><h5>Sealing</h5><ul><li><b>Two gaskets, not one.</b> Concentric EPDM D-strips around the opening, so a nicked or dirty inner bead is backed up by the outer one.</li><li><b>EPDM over silicone.</b> Silicone lets far more water vapor diffuse through it, which defeats the point of a dry enclosure.</li><li><b>One-piece front sheet.</b> The door opening is cut into a single 6 mm acrylic sheet instead of separate upper and lower panels, which removes a seam.</li></ul></div><div class="dcc"><h5>Door and access</h5><ul><li><b>Repeatable compression.</b> Keyed compression latches pull the door to the same 3 mm gasket squeeze every close and lock it.</li><li><b>Loads into the frame.</b> Hinge and latch screws go through the acrylic into T-nuts in the extrusion, so the acrylic isn't carrying the door.</li><li><b>Check without opening.</b> A humidity indicator card inside the door shows internal humidity without breaking the seal.</li></ul></div><div class="dcc"><h5>Drying loop</h5><ul><li><b>Closed loop.</b> It only recirculates air already inside, so it dries the bay without pulling in humid outside air.</li><li><b>Radial blower, not axial fan.</b> A packed silica bed needs static pressure, and a small axial fan stalls against it. A 5015 blower costs about $5.</li><li><b>Cross flow.</b> The inlet and return sit at opposite ends of the bay, so dry air sweeps over the cups instead of short-circuiting.</li></ul></div><div class="dcc"><h5>Integration and service</h5><ul><li><b>Few wall penetrations.</b> One mounting plate bolted into the back beam's T-slot, with only two air holes through the sealed wall, placed to clear the cam track, brackets and intake cover.</li><li><b>Straight hose run.</b> A printed adapter turns the blower's rectangular outlet into a 10 mm barb at the canister's height, so the hose doesn't kink.</li><li><b>Visible, swappable charge.</b> Beads turn from orange to green when they're spent, and the canister caps come off to swap them without opening the enclosure.</li></ul></div></div>
+          </details>
+          <div class="carw"><div class="car" tabindex="0" aria-label="Image gallery"><figure class="shot"><img src="img/chps-door-closed.jpg" alt="Gasketed front door closed, with dual EPDM gaskets, hinges and keyed compression latches" loading="lazy"><figcaption>Airtight door closed: dual gaskets, hinges and keyed compression latches</figcaption></figure><figure class="shot"><img src="img/chps-door-open.jpg" alt="Door swung open 100 degrees, giving full access to the sample carousel" loading="lazy"><figcaption>Door open: full access to the lower bay and carousel</figcaption></figure><figure class="shot"><img src="img/chps-silica-loop.jpg" alt="Silica drying loop on the back panel: radial blower, outlet adapter and desiccant canister" loading="lazy"><figcaption>Silica drying loop: radial blower, outlet adapter and desiccant canister</figcaption></figure></div><div class="carnav"><span class="cnt">3 items</span><button class="cb" data-d="-1" aria-label="Previous">←</button><button class="cb" data-d="1" aria-label="Next">→</button></div></div>
+        </div>
+        <div class="chap rv" data-t="des sim">
+          <div><h4>Packaging and lightweighting</h4>
+            <p>Led the Fusion 360 redesign with a 4-person team. We repackaged the main electronics and moved the battery outside, cutting the enclosure's bounding-box volume (length × width × height) 20%. <span class="tag m">Measured</span></p>
+            <p>Ran static, modal and vibration FEA in ANSYS Mechanical for gravity, cave pressure, and car and air transport loads. I used von Mises stress and deformation to find low-stress regions, removed material, refined the mesh and reran the analysis, then checked the result with physical structural tests. Assembly weight dropped 30% on a scale. <span class="tag m">Measured</span></p>
+            <p>For transport I also ran a random vibration analysis on the full chassis. At 3σ (99.73% probability), peak directional deformation was about 7.5 μm, concentrated in the internal mounting plates, while the outer frame stayed near zero. <span class="tag">Simulated</span></p>
+            <p>I reran the side-view analysis after the material and design changes to compare the deformation pattern against the original chassis, using the same loads and constraints. <span class="tag">Simulated</span></p>
+            <p>I also changed the 3D-print build orientation so the parts resist the sideways shear they see in transport.</p></div>
+          <div class="carw"><div class="car" tabindex="0" aria-label="Image gallery"><figure class="shot"><img src="img/chps-cad.jpg" alt="Sequential collector CAD" loading="lazy"><figcaption>Sequential collector CAD</figcaption></figure><figure class="shot"><img src="img/chps-fea-randvib.jpg" alt="Random vibration FEA, chassis Y deformation (3σ)" loading="lazy"><figcaption>Random vibration FEA, chassis Y deformation (3σ)</figcaption></figure><figure class="shot"><img src="img/chps-fea-side-after.jpg" alt="Side-view FEA, original design and material" loading="lazy"><figcaption>Before: original design and material (side view)</figcaption></figure><figure class="shot"><img src="img/chps-fea-side-before.jpg" alt="Side-view FEA, revised design and material" loading="lazy"><figcaption>After: revised design and material (side view)</figcaption></figure><figure class="shot"><img src="img/chps-section.jpg" alt="Section view of the sampling stack" loading="lazy"><figcaption>Section view of the sampling stack</figcaption></figure><figure class="shot"><img src="img/chps-frame.jpg" alt="Prototype in its test frame" loading="lazy" ><figcaption>Prototype in its test frame</figcaption></figure><figure class="shot"><img src="img/chps-boards.jpg" alt="Control electronics" loading="lazy" ><figcaption>Control electronics</figcaption></figure><figure class="shot"><img src="img/chps-airtravel.jpg" alt="Packed for air travel, one of the transport loads" loading="lazy" ><figcaption>Packed for air travel, one of the transport loads</figcaption></figure></div><div class="carnav"><span class="cnt">6 items</span><button class="cb" data-d="-1" aria-label="Previous">←</button><button class="cb" data-d="1" aria-label="Next">→</button></div></div>
+        </div>
+        <div class="chap rv" data-t="sim des">
+          <div><h4>Scripted per-part screening vs. topology optimization</h4>
+            <p>Topology optimization shows where material is unnecessary inside the parts you select, but it can't rank a 66-body assembly part by part. So I wrote a Python script in ANSYS Mechanical's scripting API that loops through every body, scopes a von Mises stress result to it under a 20 g shock case, reads the peak, and divides it by that material's allowable stress. Each part comes out flagged as cut, keep or reinforce in one pass, instead of me probing 66 parts by hand.</p>
+            <p>Every body came in under 7% of its allowable. The most loaded was an aluminum frame bar at about 4.5 MPa against a 70 MPa allowable. <span class="tag">Simulated</span></p>
+            <p>I then cross-checked that against a topology optimization of the frame and base under the same load case at a 50% mass target. It stripped most of the side-wall material, kept only corner posts and an edge rim, and put its lowest-density region at the center of the base plate. Where the two methods agreed, I targeted the cuts: lighter frame extrusion and fewer cross members, thinner acrylic panels that still keep the enclosure sealed, a pocketed center on the carbon fiber base, and slimmer printed frame brackets. <span class="tag">Simulated</span></p>
+            <p>I left the main hub alone. It failed in the field, yet the model shows it at about 0.22 MPa, which tells me the model isn't capturing whatever broke it. It stays as-is until I can reproduce that failure.</p></div>
+          <div><p class="sub">Peak stress as a share of allowable, 20 g shock (most loaded part per group)</p><div class="bars"><div class="bar"><span>Aluminum frame</span><div class="tr"><div class="a" style="width:64.7%;height:22px"></div></div><span class="v">6.5%</span></div><div class="bar"><span>Slide modules</span><div class="tr"><div class="a" style="width:44.4%;height:22px"></div></div><span class="v">4.4%</span></div><div class="bar"><span>Intake covers</span><div class="tr"><div class="a" style="width:40.2%;height:22px"></div></div><span class="v">4.0%</span></div><div class="bar"><span>Frame brackets</span><div class="tr"><div class="a" style="width:14.6%;height:22px"></div></div><span class="v">1.5%</span></div><div class="bar"><span>Acrylic panels</span><div class="tr"><div class="a" style="width:11.5%;height:22px"></div></div><span class="v">1.2%</span></div><div class="bar"><span>CF base plate</span><div class="tr"><div class="a" style="width:6.7%;height:22px"></div></div><span class="v">0.7%</span></div></div><div class="keyrow"><span>Bar scale runs 0 to 10% of allowable. Under 25% flags a part as over-built.</span></div><div class="shots" style="margin-top:16px"><figure class="shot" style="grid-column:1/-1"><img src="img/chps-utilization-sheet.jpg" alt="Script output: peak stress, allowable and utilization for each body, sorted most loaded first" loading="lazy" style="aspect-ratio:auto;object-fit:contain"><figcaption>Script output, exported to Excel: peak stress vs. allowable per body (top 24 of 66)</figcaption></figure><figure class="shot" style="grid-column:1/-1"><img src="img/chps-topology.jpg" alt="Topology density, 50% mass target under 20 g shock: side walls removed to corner posts and an edge rim" loading="lazy" style="aspect-ratio:auto;object-fit:contain"><figcaption>Topology density, 50% mass target under 20 g shock: side walls cut to corner posts and an edge rim</figcaption></figure></div></div>
+        </div>
+        <div class="chap rv" data-t="man des">
+          <div><h4>Preservative outlet fix</h4>
+            <p>The original dispensing hole was undersized, so preservative crystallized there and sprayed erratically instead of landing in the cups. I changed the outlet's size and angle, then made it with 3D printing, machining and hand modification.</p>
+            <p>The redesigned outlet geometry gives the Shield preservative a more direct path into the cup: the feed enters through an angled branch and drops straight down a vertical bore, with no extra turns where liquid can pool and crystallize. The nozzle is also toleranced as a loose sliding fit, so a servo can rotate to push the dispenser down closer to the cup before a shot and pull it back after. Dispensing from right at the cup cuts how much Shield travels through exposed air, which means less evaporation, less overspray and less residue left to crystallize.</p>
+            <p>We also built a rinse cycle into the dispensing system. An interlocked selector locks the feed line to either the preservative reservoir or the water reservoir, so the two can never be drawn at the same time or mix upstream. Each cycle fires equal-volume metered shots: the preservative dose goes to the cup, then a matched water shot purges the line and outlet, flushing out residual preservative before it can evaporate and crystallize at the orifice. Because the rinse volume is fixed and equal to the dose, the water reaching the cup is known, so the final dilution in the cup stays at the target concentration instead of drifting with each flush.</p>
+            <p>In before and after tests the cups collected over 50% more liquid, meeting the 18 oz target. <span class="tag m">Measured</span></p></div>
+          <div class="shots"><figure class="shot"><img src="img/chps-cups.jpg" alt="Preservative dispensing into the collection cups" loading="lazy" ><figcaption>Preservative dispensing into the collection cups</figcaption></figure><figure class="shot"><img src="img/chps-outlet-iso.jpg" alt="Redesigned preservative outlet CAD, isometric view" loading="lazy"><figcaption>Redesigned outlet (CAD): angled feed into a straight vertical bore</figcaption></figure><figure class="shot"><img src="img/chps-outlet-side.jpg" alt="Redesigned preservative outlet CAD, side view" loading="lazy"><figcaption>Redesigned outlet, side view: loose fit lets a servo push it toward the cup and pull it back</figcaption></figure></div>
+        </div>
+      </article>
+
+<!-- Cavelle -->
+      <article class="case">
+        <div class="chead hp rv">
+          <div><div class="when">Dec 2025 to present</div><h3>Mechanical Engineering Intern</h3><div class="org">Cavelle Energy, remote</div></div>
+          <p class="ctx">Automating blowout preventers (BOPs) in oil wellhead stacks with sensors and motors. I handled the sensor selection, the mounts and access hardware, and the structural and erosion analysis behind them.</p>
+        <figure class="cplate" aria-hidden="true"><img src="img/plate/bop-render.jpg" alt="" loading="lazy"><figcaption>FIG 02 · Ram BOP</figcaption></figure></div>
+        <p class="nda"><b>Confidential.</b> Sensor names and models are blurred, and this is only part of my work at Cavelle. More design, analysis and testing work isn't shown for confidentiality.</p>
+        <div class="mets rv">
+          <div class="met"><b>~9</b><small>Sensors selected for the BOP design</small></div>
+          <div class="met"><b>~43%</b><small>Lower peak neck stress</small><span class="tag">Simulated</span></div>
+          <div class="met"><b>6×</b><small>Factor-of-safety spread across 20 steels</small><span class="tag">Simulated</span></div>
+          <div class="met"><b>~42%</b><small>Lower annual erosion loss</small><span class="tag">Simulated</span></div>
+        </div>
+      <details class="dc">
+        <summary><span class="dcplus" aria-hidden="true"></span>Design choices<small>Requirements, materials, CAD, mechanisms, DFM</small></summary>
+        <div class="dcg"><div class="dcc"><h5>Requirements</h5><ul><li><b>What the design had to survive.</b> 5,000 psi (35 MPa) bore pressure, 100,000 N per ram actuator, gravity and post-closure pressure loads, abrasive sand-laden oil, and a hazardous-location rating for anything electrical.</li><li><b>Load cases bracketed, not guessed.</b> Low, average and high cases built from real bore sizes meant every recommendation held across the operating range, not just at one point.</li></ul></div><div class="dcc"><h5>Materials</h5><ul><li><b>Material isolated from geometry.</b> I ran 20 steels on identical geometry and loads so any change in safety factor came from material alone. That proved yield strength was the driver, a predicted ~6× safety-factor range across the graded steels.</li><li><b>Heat treatment over exotic alloys.</b> Quenched-and-tempered 1045 and 4142 delivered the margin. They are common, weldable, machinable steels, which keeps cost and lead time down compared with specialty alloys.</li></ul></div><div class="dcc"><h5>CAD and geometry</h5><ul><li><b>Model matched to a real unit.</b> I rebuilt the rod BOP around a real 2 7/8 in unit: 2.44 in bore, rams for a 1 1/4 in rod, walls sized for 5,000 psi, and modeled threads so strain at joints showed up in FEA.</li><li><b>Fillets and triangular gussets at the neck.</b> The BOP-to-flow-tee neck is an abrupt section change, a classic stress riser. Fillets spread the stress gradient and gussets add stiffness exactly there with little added mass, cutting predicted peak stress ~43%.</li><li><b>Flange as a trade-off.</b> A neck flange cut joint stress 33.3% but its mass lowered safety factor ~19% across every steel. I documented when each wins instead of defaulting to &quot;add more metal&quot;.</li><li><b>45° routing for erosion.</b> Erosion depends heavily on the angle sand strikes the wall. A 45° path lowers impingement severity, which gave ~42% lower predicted annual wall loss while staying reasonable on material cost.</li></ul></div><div class="dcc"><h5>Mechanisms</h5><ul><li><b>Motor-driven gear on the existing ram screw.</b> Automating the proven manual screw closure avoided redesigning the sealing ram and kept a manual fallback, which matters for well control.</li><li><b>Hinged, locking stuffing-box door.</b> A captive hinge means nothing gets dropped on a rig, and the latch resists vibration. I iterated fit, alignment and latching on printed prototypes before committing.</li></ul></div><div class="dcc"><h5>Sensors and electronics</h5><ul><li><b>4–20 mA current loops.</b> Immune to long cable runs and electrical noise, a live zero (4 mA) that reveals a broken wire, and readable by any industrial controller.</li><li><b>Hazardous-location rating as a gate.</b> Class I Div 2 or explosion-proof certification filtered candidates before cost or accuracy, because near a wellhead it is not optional.</li><li><b>Isolation valve, standpipe and bracket on every transducer.</b> Sensors can be removed safely under pressure, the standpipe buffers pressure spikes, and the bracket carries vibration so the threaded fitting does not fatigue.</li><li><b>Servo motors for actuation.</b> Servo control gives precise, repeatable closing speed for different BOP sizes, and Exlar’s ~100 ft-lb class with Div 2 options met torque and safety in the smallest package.</li></ul></div><div class="dcc"><h5>DFM and assembly</h5><ul><li><b>Prototype mounts before metal.</b> Printing mounts and caliper-checking them against CAD and component specs proved fit cheaply before anything was machined.</li><li><b>Interfaces defined on drawings.</b> Mounting interfaces were dimensioned so parts from different vendors assemble without rework.</li></ul></div></div>
+      </details>
+        <div class="chap txt rv" data-t="rob">
+          <div><h4>Sensor selection</h4>
+            <p>Selected about nine sensors for oil overflow, temperature, humidity, liquid presence and pressure, which went into the final BOP design. I contacted vendors, read datasheets, and compared size, voltage draw, operating temperature and pressure limits, accuracy and safety ratings against the requirements.</p>
+            <p>Everything went into an Excel BOM listing specs, cost, safety considerations, pros, cons and alternatives, along with where each sensor mounts and how it gets calibrated. The instrument set covered:</p>
+            <ul class="slist">
+              <li><b>Load sensing</b><span>Axial load on the moving rod, measured at the top of the seal assembly</span></li>
+              <li><b>Process pressure</b><span>Multiple transducers on the wellhead pressure ports</span></li>
+              <li><b>Temperature</b><span>RTD in a protective thermowell on the wellhead</span></li>
+              <li><b>Leak detection</b><span>Liquid-presence sensing below the seal to catch packing leaks early</span></li>
+              <li><b>Secondary pressure</b><span>Isolated pressure monitoring on a second port through a shutoff valve</span></li>
+            </ul>
+            <p>I also compiled ram BOP specs across a range of bore sizes and pressure ratings, including weights and operating interface dimensions, to size the motorized actuation.</p></div>
+        </div>
+        <div class="chap rv" data-t="rob">
+          <div><h4>Sensor report and motor study</h4>
+            <p>The selection is written up in a 68-page sensor report covering 12 instruments across the wellhead, separator and chemical injection lines: what each one detects, where it mounts, what it must not interfere with, three candidate products with pros and cons, and a step-by-step calibration procedure. I sketched the full instrument layout around the BOP, flow tee, stuffing box and separator first, then worked through each sensor.</p>
+            <p>For the ram actuation I compared hazardous-location servo motors from Exlar, Kollmorgen and Parker on torque, voltage, Class I Div 2 and explosion-proof ratings, and ease of integration.</p>
+            <p class="how">Pricing, vendor links and my candidate scoring are blurred.</p></div>
+          <div><div class="carw"><div class="car" tabindex="0" aria-label="Cavelle sensor report and motor study"><figure><img src="img/cav-sl-system.jpg" alt="Wellhead instrument layout sketch, labels blurred" loading="lazy"><figcaption>Wellhead instrument layout sketch, labels blurred</figcaption></figure><figure><img src="img/cav-sheet-sensors.jpg" alt="Sensor BOM, names and prices blurred" loading="lazy"><figcaption>Sensor BOM, names and prices blurred</figcaption></figure><figure><img src="img/cav-sheet-bop.jpg" alt="BOP spec sheet, models blurred" loading="lazy"><figcaption>BOP spec sheet, models blurred</figcaption></figure><figure><img src="img/cav-sl-cover.jpg" alt="Sensor report cover" loading="lazy"><figcaption>Sensor report cover</figcaption></figure><figure><img src="img/cav-sl-loadcell.jpg" alt="Sensor report: purpose and constraints" loading="lazy"><figcaption>Sensor report: purpose and constraints</figcaption></figure><figure><img src="img/cav-sl-pressure.jpg" alt="Sensor report: requirements and setup" loading="lazy"><figcaption>Sensor report: requirements and setup</figcaption></figure><figure><img src="img/cav-mot-exlar.jpg" alt="Actuator candidate: pros and cons" loading="lazy"><figcaption>Actuator candidate: pros and cons</figcaption></figure></div><div class="carnav"><span class="cnt">16 images</span><button class="cb" data-d="-1" aria-label="Previous">←</button><button class="cb" data-d="1" aria-label="Next">→</button></div></div></div>
+        </div>
+        <div class="chap rv" data-t="des man">
+          <div><h4>BOP models, mounts and service door</h4>
+            <p>Modeled single-ram, double-ram and single-rod BOP assemblies, including their ram closing mechanisms for motorized actuation, in SolidWorks and Fusion 360.</p>
+            <p>For the rod BOP I rebuilt the model to match a real 2 7/8 in unit: a 2.44 in bore instead of the earlier 7 1/16 in, rams sized for a 1 1/4 in rod, inner walls sized for 5,000 psi, and real threads so I could see strain at the joints. I animated the rams closing with a motor-driven gear for automated closing. For flow tee V2 I matched the 2.441 in inner bore from spec, thickened the walls 0.3 in, shortened the runs to realistic lengths, and modeled a real pressure gauge, Presco switch and external EUE threads.</p>
+            <p>My first printed sensor mounts fit too tight or too loose, so I revised the CAD, reprinted them and checked them with calipers against the CAD and component specs until they fit.</p>
+            <p>I also designed, prototyped and tested a hinged, locking door to make the stuffing box easier to service. Testing turned up fit, alignment and latching problems. I fixed them through revisions until the door opened freely and closed securely. <span class="tag m">Tested</span></p></div>
+          <div class="carw"><div class="car" tabindex="0" aria-label="Image gallery"><figure class="shot v2"><video src="vid/bop-close-section.mp4" poster="vid/bop-close-section.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Animation of the rod BOP rams closing, section view"></video><figcaption>Ram closing animation, section view</figcaption></figure><figure class="shot v2"><video src="vid/bop-close.mp4" poster="vid/bop-close.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Animation of the rod BOP rams closing, exterior view"></video><figcaption>Ram closing animation, exterior</figcaption></figure><figure class="shot"><img src="img/bop-render.jpg" alt="Rod BOP model with handwheels" loading="lazy"><figcaption>Rod BOP model with handwheels</figcaption></figure><figure class="shot"><img src="img/bop-section.jpg" alt="Section through the rams" loading="lazy"><figcaption>Section through the rams</figcaption></figure><figure class="shot"><img src="img/bop-tee.jpg" alt="Flow tee V2" loading="lazy"><figcaption>Flow tee V2</figcaption></figure></div><div class="carnav"><span class="cnt">6 items</span><button class="cb" data-d="-1" aria-label="Previous">←</button><button class="cb" data-d="1" aria-label="Next">→</button></div></div>
+        </div>
+        <div class="chap rv" data-t="sim des">
+          <div><h4>Structural FEA</h4>
+            <p>Set up low, average and high load cases from the BOP bore size, gravity, the pressure distribution, and pressure changes after the BOP closes, with a refined mesh. For the rod BOP that meant a sliding constraint between each ram actuator and the wall, 100,000 N on each actuator, 35 MPa (5,000 psi) on the inner tubing, and a fixed bottom flange.</p>
+            <ul>
+              <li>Found stress concentrations at the BOP-to-flow-tee neck with ANSYS stress probes and added fillets and triangular reinforcements. Predicted peak stress dropped ~43% under the same loads and supports, and both changes are being implemented. <span class="tag">Simulated</span></li>
+              <li>Screened 20 steels with identical geometry and loads. Changing the material alone moved the predicted factor of safety about 6×. <span class="tag">Simulated</span></li>
+              <li>Compared flanged and non-flanged flow-tees at 35 MPa and 100 kN in Fusion FEA. The flanged tee showed ~33% lower predicted joint stress. <span class="tag">Simulated</span></li>
+            </ul></div>
+          <div class="carw"><div class="car" tabindex="0" aria-label="Image gallery"><figure class="shot"><img src="img/bop-loads.jpg" alt="Loads and constraints on the assembly" loading="lazy"><figcaption>Loads and constraints on the assembly</figcaption></figure><figure class="shot"><img src="img/bop-neck.jpg" alt="Stress at the BOP to flow tee connection" loading="lazy"><figcaption>Stress at the BOP to flow tee connection</figcaption></figure><figure class="shot"><img src="img/bop-vm.jpg" alt="Von Mises stress, one steel candidate" loading="lazy"><figcaption>Von Mises stress, one steel candidate</figcaption></figure><figure class="shot"><img src="img/bop-sf.jpg" alt="Safety factor plot, one steel candidate" loading="lazy"><figcaption>Safety factor plot, one steel candidate</figcaption></figure></div><div class="carnav"><span class="cnt">4 items</span><button class="cb" data-d="-1" aria-label="Previous">←</button><button class="cb" data-d="1" aria-label="Next">→</button></div></div>
+        </div>
+        <div class="chap rv" data-t="sim">
+        <div><h4>Steel screening and the neck-flange study</h4>
+          <p>I ran the rod BOP and flow tee with every candidate steel under the same loads and supports, then repeated the whole set with a neck flange added between the flow tee and BOP. Yield strength drove the result most clearly: the higher-strength 1045 and 4142 beat their lower-strength versions, low-carbon 1018 did poorly, and the Cr-Mo and Ni-Cr-Mo steels did well when heat-treated to high strength. Standard steel came out at a predicted safety factor of just 0.19. <span class="tag">Simulated</span></p>
+          <p>The flange cut stress at the top of the joint 33.3%, but its added weight lowered the safety factor about 19% for every steel. My takeaway: add the flange if stress at the BOP to flow tee joint is the concern, and skip it if weight and manufacturing cost matter more.</p></div>
+        <div><p class="sub">Predicted safety factor by steel</p><div class="bars"><div class="bar"><span>1045 705 QT</span><div class="tr"><div class="a" style="width:93.8%"></div><div class="b" style="width:75.9%"></div><div class="yl" style="left:20.0%"></div></div><span class="v">4.69</span></div><div class="bar"><span>4142 670 QT</span><div class="tr"><div class="a" style="width:83.2%"></div><div class="b" style="width:67.4%"></div><div class="yl" style="left:20.0%"></div></div><span class="v">4.16</span></div><div class="bar"><span>4142 380 QT</span><div class="tr"><div class="a" style="width:70.9%"></div><div class="b" style="width:57.3%"></div><div class="yl" style="left:20.0%"></div></div><span class="v">3.54</span></div><div class="bar"><span>4340 409 QT</span><div class="tr"><div class="a" style="width:70.5%"></div><div class="b" style="width:57.1%"></div><div class="yl" style="left:20.0%"></div></div><span class="v">3.52</span></div><div class="bar"><span>1045 390 QT</span><div class="tr"><div class="a" style="width:65.5%"></div><div class="b" style="width:53.0%"></div><div class="yl" style="left:20.0%"></div></div><span class="v">3.27</span></div><div class="bar"><span>1541 362 QT</span><div class="tr"><div class="a" style="width:56.4%"></div><div class="b" style="width:45.6%"></div><div class="yl" style="left:20.0%"></div></div><span class="v">2.82</span></div><div class="bar"><span>4130 259 QT</span><div class="tr"><div class="a" style="width:40.0%"></div><div class="b" style="width:32.6%"></div><div class="yl" style="left:20.0%"></div></div><span class="v">2.00</span></div><div class="bar"><span>1561 234 QT</span><div class="tr"><div class="a" style="width:23.0%"></div><div class="b" style="width:18.6%"></div><div class="yl" style="left:20.0%"></div></div><span class="v">1.15</span></div><div class="bar"><span>1018 118 QT</span><div class="tr"><div class="a" style="width:14.9%"></div><div class="b" style="width:12.1%"></div><div class="yl" style="left:20.0%"></div></div><span class="v">0.75</span></div></div>
+          <div class="keyrow"><span><i style="background:var(--co)"></i>No flange (value shown)</span><span><i style="background:color-mix(in srgb,var(--co) 40%,transparent)"></i>With neck flange</span><span><i style="background:var(--or);width:3px"></i>Safety factor 1.0</span></div>
+          <p class="sub" style="margin-top:16px">No neck flange, 10 steels</p><div class="carw"><div class="car" tabindex="0" aria-label="Steel screening without flange"><figure><img src="img/st-12-sf.jpg" alt="Standard steel: safety factor 0.19" loading="lazy"><figcaption>Standard steel: safety factor 0.19</figcaption></figure><figure><img src="img/st-13-sf.jpg" alt="1045 390 QT: safety factor 3.275" loading="lazy"><figcaption>1045 390 QT: safety factor 3.275</figcaption></figure><figure><img src="img/st-14-sf.jpg" alt="1045 705 QT: safety factor 4.692" loading="lazy"><figcaption>1045 705 QT: safety factor 4.692</figcaption></figure><figure><img src="img/st-15-sf.jpg" alt="1018 118 QT: safety factor 0.746" loading="lazy"><figcaption>1018 118 QT: safety factor 0.746</figcaption></figure><figure><img src="img/st-16-sf.jpg" alt="1541 362 QT: safety factor 2.818" loading="lazy"><figcaption>1541 362 QT: safety factor 2.818</figcaption></figure><figure><img src="img/st-17-sf.jpg" alt="1561 234 QT: safety factor 1.149" loading="lazy"><figcaption>1561 234 QT: safety factor 1.149</figcaption></figure><figure><img src="img/st-18-sf.jpg" alt="4130 259 QT: safety factor 2" loading="lazy"><figcaption>4130 259 QT: safety factor 2</figcaption></figure><figure><img src="img/st-19-sf.jpg" alt="4142 380 QT: safety factor 3.543" loading="lazy"><figcaption>4142 380 QT: safety factor 3.543</figcaption></figure><figure><img src="img/st-20-sf.jpg" alt="4142 670 QT: safety factor 4.162" loading="lazy"><figcaption>4142 670 QT: safety factor 4.162</figcaption></figure><figure><img src="img/st-21-sf.jpg" alt="4340 409 QT: safety factor 3.525" loading="lazy"><figcaption>4340 409 QT: safety factor 3.525</figcaption></figure><figure><img src="img/st-12-vm.jpg" alt="Standard steel: von Mises stress" loading="lazy"><figcaption>Standard steel: von Mises stress</figcaption></figure><figure><img src="img/st-13-vm.jpg" alt="1045 390 QT: von Mises stress" loading="lazy"><figcaption>1045 390 QT: von Mises stress</figcaption></figure><figure><img src="img/st-14-vm.jpg" alt="1045 705 QT: von Mises stress" loading="lazy"><figcaption>1045 705 QT: von Mises stress</figcaption></figure><figure><img src="img/st-15-vm.jpg" alt="1018 118 QT: von Mises stress" loading="lazy"><figcaption>1018 118 QT: von Mises stress</figcaption></figure><figure><img src="img/st-16-vm.jpg" alt="1541 362 QT: von Mises stress" loading="lazy"><figcaption>1541 362 QT: von Mises stress</figcaption></figure><figure><img src="img/st-17-vm.jpg" alt="1561 234 QT: von Mises stress" loading="lazy"><figcaption>1561 234 QT: von Mises stress</figcaption></figure><figure><img src="img/st-18-vm.jpg" alt="4130 259 QT: von Mises stress" loading="lazy"><figcaption>4130 259 QT: von Mises stress</figcaption></figure><figure><img src="img/st-19-vm.jpg" alt="4142 380 QT: von Mises stress" loading="lazy"><figcaption>4142 380 QT: von Mises stress</figcaption></figure><figure><img src="img/st-20-vm.jpg" alt="4142 670 QT: von Mises stress" loading="lazy"><figcaption>4142 670 QT: von Mises stress</figcaption></figure><figure><img src="img/st-21-vm.jpg" alt="4340 409 QT: von Mises stress" loading="lazy"><figcaption>4340 409 QT: von Mises stress</figcaption></figure></div><div class="carnav"><span class="cnt">20 images</span><button class="cb" data-d="-1" aria-label="Previous">←</button><button class="cb" data-d="1" aria-label="Next">→</button></div></div>
+          <p class="sub" style="margin-top:12px">With neck flange, 9 steels</p><div class="carw"><div class="car" tabindex="0" aria-label="Steel screening with flange"><figure><img src="img/st-24-sf.jpg" alt="1045 390 QT with flange: safety factor 2.651" loading="lazy"><figcaption>1045 390 QT with flange: safety factor 2.651</figcaption></figure><figure><img src="img/st-25-sf.jpg" alt="1045 705 QT with flange: safety factor 3.797" loading="lazy"><figcaption>1045 705 QT with flange: safety factor 3.797</figcaption></figure><figure><img src="img/st-26-sf.jpg" alt="1018 118 QT with flange: safety factor 0.603" loading="lazy"><figcaption>1018 118 QT with flange: safety factor 0.603</figcaption></figure><figure><img src="img/st-27-sf.jpg" alt="1541 362 QT with flange: safety factor 2.28" loading="lazy"><figcaption>1541 362 QT with flange: safety factor 2.28</figcaption></figure><figure><img src="img/st-28-sf.jpg" alt="1561 234 HR with flange: safety factor 0.93" loading="lazy"><figcaption>1561 234 HR with flange: safety factor 0.93</figcaption></figure><figure><img src="img/st-30-sf.jpg" alt="4130 259 HR with flange: safety factor 1.63" loading="lazy"><figcaption>4130 259 HR with flange: safety factor 1.63</figcaption></figure><figure><img src="img/st-31-sf.jpg" alt="4142 380 QT with flange: safety factor 2.867" loading="lazy"><figcaption>4142 380 QT with flange: safety factor 2.867</figcaption></figure><figure><img src="img/st-32-sf.jpg" alt="4142 670 QT with flange: safety factor 3.369" loading="lazy"><figcaption>4142 670 QT with flange: safety factor 3.369</figcaption></figure><figure><img src="img/st-33-sf.jpg" alt="4340 409 QT with flange: safety factor 2.853" loading="lazy"><figcaption>4340 409 QT with flange: safety factor 2.853</figcaption></figure><figure><img src="img/st-24-vm.jpg" alt="1045 390 QT with flange: von Mises stress" loading="lazy"><figcaption>1045 390 QT with flange: von Mises stress</figcaption></figure><figure><img src="img/st-25-vm.jpg" alt="1045 705 QT with flange: von Mises stress" loading="lazy"><figcaption>1045 705 QT with flange: von Mises stress</figcaption></figure><figure><img src="img/st-26-vm.jpg" alt="1018 118 QT with flange: von Mises stress" loading="lazy"><figcaption>1018 118 QT with flange: von Mises stress</figcaption></figure><figure><img src="img/st-27-vm.jpg" alt="1541 362 QT with flange: von Mises stress" loading="lazy"><figcaption>1541 362 QT with flange: von Mises stress</figcaption></figure><figure><img src="img/st-28-vm.jpg" alt="1561 234 HR with flange: von Mises stress" loading="lazy"><figcaption>1561 234 HR with flange: von Mises stress</figcaption></figure><figure><img src="img/st-30-vm.jpg" alt="4130 259 HR with flange: von Mises stress" loading="lazy"><figcaption>4130 259 HR with flange: von Mises stress</figcaption></figure><figure><img src="img/st-31-vm.jpg" alt="4142 380 QT with flange: von Mises stress" loading="lazy"><figcaption>4142 380 QT with flange: von Mises stress</figcaption></figure><figure><img src="img/st-32-vm.jpg" alt="4142 670 QT with flange: von Mises stress" loading="lazy"><figcaption>4142 670 QT with flange: von Mises stress</figcaption></figure><figure><img src="img/st-33-vm.jpg" alt="4340 409 QT with flange: von Mises stress" loading="lazy"><figcaption>4340 409 QT with flange: von Mises stress</figcaption></figure></div><div class="carnav"><span class="cnt">18 images</span><button class="cb" data-d="-1" aria-label="Previous">←</button><button class="cb" data-d="1" aria-label="Next">→</button></div></div></div>
+      </div>
+      <div class="chap rv" data-t="sim">
+          <div><h4>Sand erosion CFD</h4>
+            <p>Ran two-way-coupled oil and sand flow in ANSYS Fluent with the discrete phase model and erosion modeling, across five pipe-bend angles and several grain sizes, and estimated annual material loss.</p>
+            <p>The model used 850 kg/m³ oil at 0.01 Pa·s, 2,650 kg/m³ sand particles with reflection-based wall physics, and 5% inlet turbulence. I probed the two worst hot spots at the neck between the 2 in and 1 in outlets and converted erosion rate to wall loss per year for each steel, at 1 m/s (about 1,640 bbl/day) and 3 m/s with fine, average and coarse sand.</p>
+          <p>The 45° bend beat the other angles with ~42% lower predicted annual material loss. I weighed material cost too, and the 45° routing is now being implemented. <span class="tag">Simulated</span></p></div>
+          <div class="carw"><div class="car" tabindex="0" aria-label="Image gallery"><figure class="shot"><img src="img/er-041-139.jpg" alt="Probe points at the neck" loading="lazy"><figcaption>Probe points at the neck</figcaption></figure><figure class="shot"><img src="img/er-042-142.jpg" alt="1 m/s, fine sand (50 to 200 μm)" loading="lazy"><figcaption>1 m/s, fine sand (50 to 200 μm)</figcaption></figure><figure class="shot"><img src="img/er-042-143.jpg" alt="1 m/s, fine sand, second view" loading="lazy"><figcaption>1 m/s, fine sand, second view</figcaption></figure><figure class="shot"><img src="img/er-044-148.jpg" alt="1 m/s, average sand (200 to 500 μm)" loading="lazy"><figcaption>1 m/s, average sand (200 to 500 μm)</figcaption></figure><figure class="shot"><img src="img/er-044-149.jpg" alt="1 m/s, average sand, second view" loading="lazy"><figcaption>1 m/s, average sand, second view</figcaption></figure><figure class="shot"><img src="img/er-046-154.jpg" alt="1 m/s, coarse sand (500 to 1000 μm)" loading="lazy"><figcaption>1 m/s, coarse sand (500 to 1000 μm)</figcaption></figure><figure class="shot"><img src="img/er-046-155.jpg" alt="1 m/s, coarse sand, second view" loading="lazy"><figcaption>1 m/s, coarse sand, second view</figcaption></figure><figure class="shot"><img src="img/er-048-160.jpg" alt="3 m/s flow" loading="lazy"><figcaption>3 m/s flow</figcaption></figure><figure class="shot"><img src="img/er-048-161.jpg" alt="3 m/s flow, second view" loading="lazy"><figcaption>3 m/s flow, second view</figcaption></figure></div><div class="carnav"><span class="cnt">9 items</span><button class="cb" data-d="-1" aria-label="Previous">←</button><button class="cb" data-d="1" aria-label="Next">→</button></div></div>
+        </div>
+        <div class="chap rv" data-t="rob">
+          <div><h4>Research and early concepts</h4>
+            <p>Researched sensors for recovering tools lost downhole, and sketched five passive energy-capture concepts: a winch-driven generator, a downhole fluid turbine, recovering energy from a pressure drop, thermoelectric generation from wellhead heat, and a hanging mass driving a gear train. Each page weighs pros, cons and the governing power equations. These are research and concept work, not built systems.</p></div>
+        <div><div class="carw"><div class="car" tabindex="0" aria-label="Energy harnessing concepts"><figure><img src="img/en-1.jpg" alt="Winch-driven generator" loading="lazy"><figcaption>Winch-driven generator</figcaption></figure><figure><img src="img/en-2.jpg" alt="Downhole fluid turbine" loading="lazy"><figcaption>Downhole fluid turbine</figcaption></figure><figure><img src="img/en-3.jpg" alt="Recovering energy from a pressure drop" loading="lazy"><figcaption>Recovering energy from a pressure drop</figcaption></figure><figure><img src="img/en-4.jpg" alt="Thermoelectric generation from heat" loading="lazy"><figcaption>Thermoelectric generation from heat</figcaption></figure><figure><img src="img/en-5.jpg" alt="Other methods: hanging mass and gears" loading="lazy"><figcaption>Other methods: hanging mass and gears</figcaption></figure></div><div class="carnav"><span class="cnt">5 images</span><button class="cb" data-d="-1" aria-label="Previous">←</button><button class="cb" data-d="1" aria-label="Next">→</button></div></div></div>
+        </div>
+      </article>
+
+<!-- NAR -->
+      <article class="case">
+        <div class="chead hp rv">
+          <div><div class="when">Sep 2025 to present</div><h3>Safety Compliance Lead</h3><div class="org">National Association of Rocketry club, UC Davis</div></div>
+          <p class="ctx">Competition rocketry with a mid-flight water payload release. The team placed 2nd at the FAR competition in the Mojave Desert.</p>
+        <figure class="cplate" aria-hidden="true"><img src="img/plate/rocket.jpg" alt="" loading="lazy"><figcaption>FIG 03 · Launch vehicle</figcaption></figure></div>
+        <div class="mets rv">
+          <div class="met"><b>5</b><small>Nose-cone variants I machined</small><span class="tag m">Built</span></div>
+          <div class="met"><b>~0.3%</b><small>Predicted vs actual apogee</small><span class="tag">Simulated</span></div>
+          <div class="met"><b>12,000 ft</b><small>Competition flight</small></div>
+          <div class="met"><b>2nd</b><small>Team finish at FAR</small></div>
+        </div>
+      <details class="dc">
+        <summary><span class="dcplus" aria-hidden="true"></span>Design choices<small>Requirements, materials, CAD, mechanisms, DFM</small></summary>
+        <div class="dcg"><div class="dcc"><h5>Requirements</h5><ul><li><b>Fly to 12,000 ft and release a water payload.</b> The nose cone had to be low-drag, stable and still open cleanly for the release, which pulls in opposite directions.</li></ul></div><div class="dcc"><h5>CAD and geometry</h5><ul><li><b>Five nose-cone variants.</b> Length, curvature, tip sharpness and release geometry all trade drag against release. Building five let the team compare real parts and pick the one that flew.</li><li><b>Fin sweep, thickness and attachment.</b> Swept fins move the center of pressure aft for stability and resist flutter. Thickness and root attachment were set to avoid fin fracture at the speeds a 12,000 ft flight reaches.</li></ul></div><div class="dcc"><h5>Manufacturing</h5><ul><li><b>Lathe for the profile.</b> A nose cone is a body of revolution, so turning gives a symmetric, accurate ogive in one setup. Symmetry matters because any asymmetry adds drag and induces roll.</li><li><b>Mill and drill press for release features.</b> Secondary features were located off the turned profile so they stayed aligned with the flight axis.</li></ul></div><div class="dcc"><h5>Analysis</h5><ul><li><b>OpenRocket before cutting.</b> Checking CP, CG, mass distribution and stability margin for each motor option caught unstable builds on screen, and the model landed within ~0.3% of actual apogee.</li></ul></div></div>
+      </details>
+        <div class="chap rv" data-t="des">
+          <div><h4>Launch safety</h4>
+            <p>Reviewed design and launch plans against the NAR safety code, FAA requirements, field rules and club procedures. I inspected structures, motors, recovery, avionics and launch readiness, flagged violations for review, and helped run checklists, hazard identification, launch briefings, range procedures and weather go/no-go planning.</p></div>
+          <div class="shots"><figure class="shot"><img src="img/nar-pad.jpg" alt="Team rocket on the launch rail in the Mojave Desert" loading="lazy"><figcaption>On the rail at FAR in the Mojave Desert</figcaption></figure><figure class="shot wide"><video src="vid/nar-launch-track.mp4" poster="vid/nar-launch-track.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Rocket lifting off the pad and the camera tracking it up into the sky"></video><figcaption>Launch at FAR, tracked off the pad</figcaption></figure></div>
+        </div>
+        <div class="chap rv" data-t="man des">
+          <div><h4>Nose cones and fins</h4>
+            <p>Machined five nose-cone variants on a lathe, mill and drill press, changing length, curvature, tip sharpness and the geometry for releasing the water payload, to explore how shape affects drag and payload release. One went on the team rocket, which released its water payload. <span class="tag m">Flown</span></p>
+            <p>Also worked with the team on fin sweep, thickness, placement, material and attachment to lower the risk of fins breaking at higher speeds.</p></div>
+          <div class="carw"><div class="car" tabindex="0" aria-label="Nose cone and fin build"><figure class="shot"><img src="img/nar-shop.jpg" alt="Divjot in the UC Davis machine shop beside the manual lathe used for the nose cones" loading="lazy"><figcaption>In the UC Davis machine shop, where I turned the nose cones on the manual lathe</figcaption></figure><figure class="shot"><img src="img/nar-lathe.jpg" alt="Aluminum nose cone being turned on the lathe between centers" loading="lazy"><figcaption>Turning a nose cone on the lathe</figcaption></figure><figure class="shot"><img src="img/nar-cone.jpg" alt="Finished machined aluminum nose cone with release ports" loading="lazy"><figcaption>Finished aluminum nose cone with release ports</figcaption></figure><figure class="shot"><img src="img/nar-cone-body.jpg" alt="Machined nose cone fitted to the carbon fiber body tube" loading="lazy"><figcaption>Nose cone fitted to the body tube</figcaption></figure><figure class="shot"><img src="img/nar-fins.jpg" alt="Fin can with fiberglass fins held in 3D-printed alignment jigs" loading="lazy"><figcaption>Fins bonded in 3D-printed alignment jigs</figcaption></figure></div></div>
+        </div>
+        <div class="chap rv" data-t="sim">
+          <div><h4>OpenRocket flight model</h4>
+            <p>Modeled center of pressure, center of gravity, mass distribution and motor options in OpenRocket to compare flight configurations and stability for the 12,000 ft flight. Predicted apogee came within ~0.3% of the actual altitude. <span class="tag">Simulated</span></p></div>
+        </div>
+      </article>
+
+<!-- IT -->
+      <article class="case" style="padding-bottom:0">
+        <div class="chead hp rv">
+          <div><div class="when">Sep 2025 to present</div><h3>IT Student Helper</h3><div class="org">Letters and Science IT, UC Davis</div></div>
+          <p class="ctx">Support staff, faculty, graduate students and emeritus professors with buying, imaging, setting up and troubleshooting laptops, desktops and printers. I handle about 30 to 40 tickets a week in BigFix, Intune, JAMF, ServiceNow and vendor purchasing portals, in a department managing over 34,000 devices.</p>
+        <figure class="cplate" aria-hidden="true"><img src="img/plate/it.jpg" alt="" loading="lazy"><figcaption>FIG 04 · Device fleet</figcaption></figure></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band projects" id="projects">
+  <div class="wrap">
+    <div class="head rv"><h2>Projects</h2><p>Things I built end to end, from the first sketch through simulation, fabrication and testing.</p></div>
+    <div class="allbar"><button class="tgl" id="prAll" type="button">Expand all</button></div>
+    <div class="tl" id="tlp">
+
+<!-- MediGo -->
+    <article class="case">
+      <div class="chead hp rv">
+        <div><div class="when">Jun 2026 to present</div><h3>MediGo medicine delivery drone</h3></div>
+        <p class="ctx">A small urban quadcopter for pharmacy-to-home medicine delivery, with beacon and camera-assisted package localization. I shaped the airframe with CFD, built the package gripper, and integrated propulsion, avionics and payload sensing.</p>
+      <figure class="cplate" aria-hidden="true"><img src="img/plate/dr-final.jpg" alt="" loading="lazy"><figcaption>FIG 05 · Fuselage flow</figcaption></figure></div>
+      <div class="mets rv">
+        <div class="met"><b>16</b><small>Airframe geometries in CFD</small><span class="tag">Simulated</span></div>
+        <div class="met"><b>~0.074</b><small>Drag coefficient, ~92% under a box</small><span class="tag">Simulated</span></div>
+        <div class="met"><b>20→25 min</b><small>Modeled endurance</small><span class="tag">Simulated</span></div>
+        <div class="met"><b>~20</b><small>Gripper load trials</small><span class="tag m">Tested</span></div>
+      </div>
+      <details class="dc">
+        <summary><span class="dcplus" aria-hidden="true"></span>Design choices<small>Requirements, materials, CAD, mechanisms, DFM</small></summary>
+        <div class="dcg"><div class="dcc"><h5>Requirements</h5><ul><li><b>Mission.</b> Carry a pharmacy package across a city at about 50 mph, hold it securely through gusts, and land precisely at a doorstep, all inside the endurance of one battery.</li><li><b>Drag was the lever.</b> At 50 mph, aerodynamic drag dominates power draw, so every percent of drag saved converts almost directly into range. That is why the airframe got 16 CFD iterations.</li></ul></div><div class="dcc"><h5>CAD and geometry</h5><ul><li><b>Teardrop body with a long, tapered tail.</b> Pressure drag comes mainly from flow separating at the rear. Each iteration lengthened and tapered the tail to keep flow attached, ending at a Cd of about 0.074, ~92% below a box of the same volume.</li><li><b>Larger nose radius.</b> A rounded nose lowers the stagnation pressure peak and lets flow accelerate smoothly around the body instead of separating at a sharp edge.</li><li><b>Slight top camber.</b> Camber generates lift in forward flight, so the motors carry less of the weight in cruise. That lift plus lower drag is what pushed modeled endurance from 20 to 25 minutes.</li><li><b>Controlled variables in CFD.</b> Same boundary conditions, mesh settings and airspeed for every run, so differences came from geometry alone.</li></ul></div><div class="dcc"><h5>Mechanisms</h5><ul><li><b>Opposing-jaw linkage gripper.</b> Two jaws closing together self-center the package under the center of mass, which keeps the drone balanced. A linkage multiplies servo torque into grip force.</li><li><b>Servo instead of a solenoid.</b> A servo holds a set position and force, so grip can be tuned per payload. After slipping and stalls in early trials, I retuned servo settings rather than oversizing the motor.</li><li><b>~20 in² footprint.</b> The gripper sits within the body’s wake so it adds little drag, which protects the gains from the CFD work.</li></ul></div><div class="dcc"><h5>Electronics</h5><ul><li><b>900KV motors on 6S.</b> Low KV at high voltage swings larger props efficiently at lower current, which cuts I²R losses and keeps the ESC and wiring cooler.</li><li><b>4-in-1 70A ESC.</b> One board replaces four ESCs and their wiring, saving weight and keeping mass centralized for better handling.</li><li><b>F405 controller with GPS and a load cell.</b> The F405 has headroom for GPS navigation and marker-based landing, and the HX711 load cell confirms the package was picked up before the drone leaves.</li></ul></div><div class="dcc"><h5>DFM and assembly</h5><ul><li><b>Modular subassemblies.</b> Shell, electronics tray and gripper are separate modules, so one revision does not mean rebuilding the drone.</li><li><b>Serviceable layout.</b> Battery and electronics are reachable without removing the gripper, which matters for quick turnaround between deliveries.</li></ul></div></div>
+      </details>
+      <div class="chap rv" data-t="sim des">
+        <div><h4>Airframe CFD</h4>
+          <p>Ran 16 ANSYS Fluent iterations varying nose radius and curvature, tail length, top-frame camber and how smooth the profile was, balancing drag, lift and mass. I read pressure contours and streamlines to decide each change.</p>
+          <p>At a ~50 mph modeled top speed, with the same boundary conditions and settings for every run, the final shape reached a drag coefficient of about 0.074, roughly 92% below a box of the same volume. I also ran other speeds to see how drag traded against battery use. <span class="tag">Simulated</span></p></div>
+        <p class="sub">Every iteration, pressure contours</p><div class="carw"><div class="car" tabindex="0" aria-label="All 16 pressure contours"><figure><img src="img/dr-it01.jpg" alt="Iteration 1 pressure contour" loading="lazy"><figcaption>Iteration 1 pressure contour</figcaption></figure><figure><img src="img/dr-it02.jpg" alt="Iteration 2 pressure contour" loading="lazy"><figcaption>Iteration 2 pressure contour</figcaption></figure><figure><img src="img/dr-it03.jpg" alt="Iteration 3 pressure contour" loading="lazy"><figcaption>Iteration 3 pressure contour</figcaption></figure><figure><img src="img/dr-it04.jpg" alt="Iteration 4 pressure contour" loading="lazy"><figcaption>Iteration 4 pressure contour</figcaption></figure><figure><img src="img/dr-it05.jpg" alt="Iteration 5 pressure contour" loading="lazy"><figcaption>Iteration 5 pressure contour</figcaption></figure><figure><img src="img/dr-it06.jpg" alt="Iteration 6 pressure contour" loading="lazy"><figcaption>Iteration 6 pressure contour</figcaption></figure><figure><img src="img/dr-it07.jpg" alt="Iteration 7 pressure contour" loading="lazy"><figcaption>Iteration 7 pressure contour</figcaption></figure><figure><img src="img/dr-it08.jpg" alt="Iteration 8 pressure contour" loading="lazy"><figcaption>Iteration 8 pressure contour</figcaption></figure><figure><img src="img/dr-it09.jpg" alt="Iteration 9 pressure contour" loading="lazy"><figcaption>Iteration 9 pressure contour</figcaption></figure><figure><img src="img/dr-it10.jpg" alt="Iteration 10 pressure contour" loading="lazy"><figcaption>Iteration 10 pressure contour</figcaption></figure><figure><img src="img/dr-it11.jpg" alt="Iteration 11 pressure contour" loading="lazy"><figcaption>Iteration 11 pressure contour</figcaption></figure><figure><img src="img/dr-it12.jpg" alt="Iteration 12 pressure contour" loading="lazy"><figcaption>Iteration 12 pressure contour</figcaption></figure><figure><img src="img/dr-it13.jpg" alt="Iteration 13 pressure contour" loading="lazy"><figcaption>Iteration 13 pressure contour</figcaption></figure><figure><img src="img/dr-it14.jpg" alt="Iteration 14 pressure contour" loading="lazy"><figcaption>Iteration 14 pressure contour</figcaption></figure><figure><img src="img/dr-it15.jpg" alt="Iteration 15 pressure contour" loading="lazy"><figcaption>Iteration 15 pressure contour</figcaption></figure><figure><img src="img/dr-it16.jpg" alt="Iteration 16 pressure contour" loading="lazy"><figcaption>Iteration 16 pressure contour</figcaption></figure></div><div class="carnav"><span class="cnt">16 images</span><button class="cb" data-d="-1" aria-label="Previous">←</button><button class="cb" data-d="1" aria-label="Next">→</button></div></div><p class="sub" style="margin-top:12px">Streamlines, all 7 runs (iterations 9 to 15)</p><div class="carw"><div class="car" tabindex="0" aria-label="Streamlines"><figure><img src="img/dr-sl09.jpg" alt="Iteration 9 streamlines" loading="lazy"><figcaption>Iteration 9 streamlines</figcaption></figure><figure><img src="img/dr-sl10.jpg" alt="Iteration 10 streamlines" loading="lazy"><figcaption>Iteration 10 streamlines</figcaption></figure><figure><img src="img/dr-sl11.jpg" alt="Iteration 11 streamlines" loading="lazy"><figcaption>Iteration 11 streamlines</figcaption></figure><figure><img src="img/dr-sl12.jpg" alt="Iteration 12 streamlines" loading="lazy"><figcaption>Iteration 12 streamlines</figcaption></figure><figure><img src="img/dr-sl13.jpg" alt="Iteration 13 streamlines" loading="lazy"><figcaption>Iteration 13 streamlines</figcaption></figure><figure><img src="img/dr-sl14.jpg" alt="Iteration 14 streamlines" loading="lazy"><figcaption>Iteration 14 streamlines</figcaption></figure><figure><img src="img/dr-sl15.jpg" alt="Iteration 15 streamlines" loading="lazy"><figcaption>Iteration 15 streamlines</figcaption></figure></div><div class="carnav"><span class="cnt">7 images</span><button class="cb" data-d="-1" aria-label="Previous">←</button><button class="cb" data-d="1" aria-label="Next">→</button></div></div>
+      </div>
+      <div class="chap rv" data-t="des sim">
+        <div><h4>Design notebook</h4>
+          <p>I logged every iteration by hand: top, side and front profiles, the 3D model, the pressure contour, drag and lift convergence, residuals and notes on what to change next. The notebook also covers the overall drone layout and a small wind tunnel I designed to test parts, with a 9 × 9 in test section, a 16 in fan, a fifth-order polynomial contraction cone and a load-cell force balance.</p></div>
+        <div><div class="carw"><div class="car" tabindex="0" aria-label="MediGo notebook pages"><figure><img src="img/dr-nb-01.jpg" alt="Notebook cover" loading="lazy"><figcaption>Notebook cover</figcaption></figure><figure><img src="img/dr-nb-02.jpg" alt="Wind tunnel design" loading="lazy"><figcaption>Wind tunnel design</figcaption></figure><figure><img src="img/dr-nb-03.jpg" alt="Wind tunnel mock drawing" loading="lazy"><figcaption>Wind tunnel mock drawing</figcaption></figure><figure><img src="img/dr-nb-04.jpg" alt="Drone component planning" loading="lazy"><figcaption>Drone component planning</figcaption></figure><figure><img src="img/dr-nb-05.jpg" alt="Frame and arm layout" loading="lazy"><figcaption>Frame and arm layout</figcaption></figure><figure><img src="img/dr-nb-22.jpg" alt="Final iteration page" loading="lazy"><figcaption>Final iteration page</figcaption></figure></div><div class="carnav"><button class="cb" data-d="-1" aria-label="Previous">←</button><button class="cb" data-d="1" aria-label="Next">→</button></div></div></div>
+      </div>
+      <div class="chap rv" data-t="des man rob">
+        <div><h4>Package gripper</h4>
+          <p>Designed and built a servo and gear-driven opposing-jaw linkage gripper inside a ~20 in² footprint, balancing holding strength, mass and drag.</p>
+          <p>Ran about 20 suspended-load trials with three progressively heavier payloads. Early trials had slipping, dropped loads and servo stalls, so I retuned the servo and control settings and got steadier grip with less slipping and fewer stalls. <span class="tag m">Tested</span></p></div>
+        <div class="shots"><figure class="shot"><video src="vid/gripper-cycle.mp4" poster="vid/gripper-cycle.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Gripper CAD animation, jaws opening and closing"></video><figcaption>Jaw open/close cycle (CAD)</figcaption></figure><figure class="shot"><img src="img/gripper-open.jpg" alt="Gripper CAD with jaws fully open" loading="lazy"><figcaption>Jaws fully open: meshed spur gears drive mirrored four-bar linkages</figcaption></figure></div>
+      </div>
+      <div class="chap rv" data-t="rob sim">
+        <div><h4>Propulsion, avionics and endurance</h4>
+          <p>Integrated 900KV motors, a 6S battery, a 70A 4-in-1 ESC, an F405 flight controller, GPS and an HX711 load cell for payload sensing.</p>
+          <p>Modeled endurance going from about 20 to 25 minutes from the changes in drag, vehicle weight, battery capacity and power draw. <span class="tag">Simulated</span></p></div>
+      </div>
+      <div class="stack rv"><span>ANSYS Fluent</span><span>CAD</span><span>Servo control</span><span>F405</span><span>GPS</span><span>HX711</span><span>Endurance modeling</span></div>
+    </article>
+
+<!-- Gyroscope -->
+    <article class="case">
+      <div class="chead hp rv">
+        <div><div class="when">Sep to Nov 2026</div><h3>Custom machined gyroscope</h3></div>
+        <p class="ctx">A four-part aluminum and steel gyroscope I designed for manufacture, programmed and machined myself.</p>
+      <figure class="cplate" aria-hidden="true"><img src="img/plate/gyro-iso.jpg" alt="" loading="lazy"><figcaption>FIG 06 · Gyroscope</figcaption></figure></div>
+      <div class="mets rv">
+        <div class="met"><b>17/17</b><small>Critical dims in ±0.005 in</small><span class="tag m">Measured</span></div>
+        <div class="met"><b>2+ min</b><small>Spin from one pull</small><span class="tag m">Measured</span></div>
+        <div class="met"><b>~94%</b><small>Less machining time than manual</small><span class="tag">Estimated</span></div>
+        <div class="met"><b>4</b><small>Parts, aluminum and steel</small></div>
+      </div>
+      <details class="dc">
+        <summary><span class="dcplus" aria-hidden="true"></span>Design choices<small>Requirements, materials, CAD, mechanisms, DFM</small></summary>
+        <div class="dcg"><div class="dcc"><h5>Physics driving the design</h5><ul><li><b>Spin time is stored energy versus friction.</b> A gyroscope coasts on ½Iω². To spin longer, raise moment of inertia I and cut friction at the pivots. Every design choice traces back to one of those two.</li><li><b>Stability from symmetry.</b> Any imbalance about the spin axis turns into wobble, which bleeds energy and shortens spin. Concentricity was treated as a performance requirement, not a finish detail.</li></ul></div><div class="dcc"><h5>Materials</h5><ul><li><b>Aluminum and steel, each where it pays.</b> The frame only has to hold the axis, so it is light aluminum. Mass in the rotor is what stores energy, so that is where density goes.</li><li><b>Brass pivot screws.</b> Brass runs smoothly against steel and threads cleanly, so the pivot points can be adjusted to set end play without galling.</li></ul></div><div class="dcc"><h5>CAD and geometry</h5><ul><li><b>Mass pushed to the rotor rim.</b> I grows with r², so a thin web and heavy rim give far more spin time per gram than a solid disc.</li><li><b>Triangular frame with lightening holes.</b> A triangle is inherently stiff. Pocketing holes removes mass the rotor would otherwise have to stabilize without weakening the load path.</li><li><b>Tolerances spent only where they matter.</b> ±0.005 in at the bearing interfaces that locate the spin axis, standard tolerances elsewhere. That keeps machining time down without sacrificing performance.</li></ul></div><div class="dcc"><h5>DFM and assembly</h5><ul><li><b>Rotor and spindle turned in one chucking.</b> Re-chucking introduces runout. Turning concentric diameters in a single setup keeps them on one axis, which is what kills wobble.</li><li><b>Frame designed for minimal setups.</b> Every pocket and hole is reachable from as few orientations as possible, so the frame is fixtured fewer times and features stay true to each other.</li><li><b>Roughing and finishing toolpaths.</b> Aggressive roughing removes stock fast, and a light finishing pass leaves an accurate surface. Writing my own CAM is what drove the ~94% estimated time saving over manual milling.</li><li><b>Four parts, designed to assemble once.</b> Fewer parts means fewer interfaces to tolerance. All 17 critical dimensions measured in spec and it assembled without interference on the first try.</li></ul></div></div>
+      </details>
+      <div class="chap rv" data-t="des">
+        <div><h4>Design for manufacture</h4>
+          <p>Built as a multipart assembly for a CAD class, modeled from the start to be machined into a real gyroscope. I designed frame features that a mill can reach and a rotor and spindle that can be turned on a lathe, and set ±0.005 in tolerances at the critical bearing interfaces.</p></div>
+        <div class="carw"><div class="car" tabindex="0" aria-label="Image gallery"><figure class="shot"><img src="img/gyro-iso.jpg" alt="Gyroscope assembly" loading="lazy"><figcaption>Gyroscope assembly</figcaption></figure><figure class="shot"><img src="img/gyro-front.jpg" alt="Front view, rotor inside the ring" loading="lazy"><figcaption>Front view, rotor inside the ring</figcaption></figure><figure class="shot"><img src="img/gyro-frame.jpg" alt="Frame, built for the mill" loading="lazy"><figcaption>Frame, built for the mill</figcaption></figure></div><div class="carnav"><span class="cnt">3 items</span><button class="cb" data-d="-1" aria-label="Previous">←</button><button class="cb" data-d="1" aria-label="Next">→</button></div></div>
+      </div>
+      <div class="chap txt rv" data-t="man">
+        <div><h4>CAM and machining</h4>
+          <p>Programmed CNC roughing and finishing G-code toolpaths and planned the machining sequence. I estimated ~94% less machining time than milling it manually. <span class="tag">Estimated</span></p></div>
+      </div>
+      <div class="chap rv" data-t="man">
+        <div><h4>Inspection and assembly</h4>
+          <p>Checked all 17 critical dimensions with calipers and a micrometer, and every one was within ±0.005 in. The parts assembled without interference, and it spins for over 2 minutes from one pull. <span class="tag m">Measured</span></p></div>
+        <div class="carw"><div class="car" tabindex="0" aria-label="Image gallery"><figure class="shot"><video src="vid/gyro-spin.mp4" poster="vid/gyro-spin.jpg" autoplay muted loop playsinline preload="metadata" style="object-position:50% 38%" aria-label="The machined gyroscope spinning on its tip"></video><figcaption>Spinning on its tip</figcaption></figure><figure class="shot"><img src="img/gyro-photo-frame.jpg" alt="Assembled, standing upright" loading="lazy"><figcaption>Assembled, standing upright</figcaption></figure><figure class="shot"><img src="img/gyro-photo-assembled.jpg" alt="Finished gyroscope, rotor face" loading="lazy"><figcaption>Finished gyroscope, rotor face</figcaption></figure><figure class="shot"><img src="img/gyro-photo-angle.jpg" alt="Finished gyroscope, side angle" loading="lazy"><figcaption>Finished gyroscope, side angle</figcaption></figure></div><div class="carnav"><span class="cnt">4 items</span><button class="cb" data-d="-1" aria-label="Previous">←</button><button class="cb" data-d="1" aria-label="Next">→</button></div></div>
+      </div>
+      <div class="stack rv"><span>Fusion</span><span>CAM</span><span>G-code</span><span>Milling</span><span>Turning</span><span>DFM/DFA</span><span>Inspection</span></div>
+    </article>
+
+<!-- Totem -->
+    <article class="case">
+      <div class="chead hp rv">
+        <div><div class="when">Oct 2026, EME 50</div><h3>Totem project</h3></div>
+        <p class="ctx">Stacking 6061-T6 aluminum totems for UC Davis EME 50. I designed, drew and machined my own part, and manufactured my partner's design to his tolerances.</p>
+      <figure class="cplate" aria-hidden="true"><img src="img/plate/totem.jpg" alt="" loading="lazy"><figcaption>FIG 07 · Totem drawing</figcaption></figure></div>
+      <details class="dc">
+        <summary><span class="dcplus" aria-hidden="true"></span>Design choices<small>Requirements, materials, CAD, mechanisms, DFM</small></summary>
+        <div class="dcg"><div class="dcc"><h5>My design: function first</h5><ul><li><b>Square boss as an anti-rotation key.</b> A round step lets stacked totems spin. A square drive locks orientation between parts with no extra hardware.</li><li><b>One-sided tolerances on mating features.</b> The Ø1.000 in step is held +0.000/−0.005 and the Ø1.202 in counterbore +0.005/−0.000. Tolerancing in opposite directions guarantees clearance in the worst case, so parts from different students always stack.</li><li><b>Stock drill size for the bore.</b> A Ø3/8 in bore uses a standard drill, so no special tooling and a predictable hole.</li></ul></div><div class="dcc"><h5>Material</h5><ul><li><b>6061-T6 aluminum.</b> Machines cleanly on both the lathe and mill, holds ±0.005 in reliably, chips well and needs no coating to look finished.</li></ul></div><div class="dcc"><h5>DFM on my part</h5><ul><li><b>Every feature made with a standard tool.</b> Diameters on the lathe, the bottom features on the CNC mill, the bore with a stock drill. No feature needs a custom cutter.</li><li><b>Lathe datum first, then CNC the bottom.</b> Turning the profile first creates a true axis, and the bottom was CNC-machined off that axis so the counterbore stays concentric with the body.</li></ul></div><div class="dcc"><h5>Manufacturing my partner’s part</h5><ul><li><b>Reading someone else’s intent.</b> I worked only from his drawing, so I identified the critical features (the Ø0.375 in bore and Ø1.102 in counterbore) and planned operations around holding those.</li><li><b>Critical bores cut last.</b> Finishing tight bores after the heavy cuts keeps clamping force and heat from pulling them out of tolerance.</li></ul></div></div>
+      </details>
+      <div class="chap rv" data-t="des man">
+        <div><h4>My design (A03-17)</h4><p>A 2 in tall part with a Ø1.50 in body, a 1.06 in square boss, a Ø1.000 in (+0.000/−0.005) male step and a Ø1.202 in (+0.005/−0.000) counterbore so it mates with the parts above and below. I CNC-machined the bottom of the part and turned the profile. <span class="tag m">Built</span></p></div>
+        <div><div class="carw"><div class="car" tabindex="0" aria-label="My totem"><figure class="shot"><img src="img/totem-my-drawing.jpg" alt="My drawing, A03-17 rev 2" loading="lazy"><figcaption>My drawing, A03-17 rev 2</figcaption></figure><figure class="shot"><img src="img/totem-side.jpg" alt="My totem, side view" loading="lazy"><figcaption>My totem, side view</figcaption></figure><figure class="shot"><img src="img/totem-base.jpg" alt="CNC-machined base counterbore" loading="lazy"><figcaption>CNC-machined base counterbore</figcaption></figure><figure class="shot"><img src="img/totem-top.jpg" alt="Square boss and center bore" loading="lazy"><figcaption>Square boss and center bore</figcaption></figure></div><div class="carnav"><span class="cnt">4 items</span><button class="cb" data-d="-1" aria-label="Previous">←</button><button class="cb" data-d="1" aria-label="Next">→</button></div></div></div>
+      </div>
+      <div class="chap rv" data-t="man">
+        <div><h4>Manufacturing my partner's design (A03-06)</h4><p>I took my partner's CAD and drawing and ran every operation myself, CNC machining the bottom and turning the profile, holding a Ø0.375 in bore and Ø1.102 in counterbore to +0.005/−0.000 in. <span class="tag m">Built</span></p></div>
+        <div><div class="carw"><div class="car" tabindex="0" aria-label="Partner's totem"><figure class="shot"><img src="img/totem-drawing.jpg" alt="Partner's drawing, A03-06" loading="lazy"><figcaption>Partner's drawing, A03-06</figcaption></figure><figure class="shot"><img src="img/gyro-photo-spindle.jpg" alt="Stepped profile, turned" loading="lazy"><figcaption>Stepped profile, turned</figcaption></figure><figure class="shot"><img src="img/gyro-photo-hub.jpg" alt="Base face with center bore and holes" loading="lazy"><figcaption>Base face with center bore and holes</figcaption></figure><figure class="shot"><img src="img/gyro-photo-rotor-end.jpg" alt="Hollowed base, end view" loading="lazy"><figcaption>Hollowed base, end view</figcaption></figure></div><div class="carnav"><span class="cnt">4 items</span><button class="cb" data-d="-1" aria-label="Previous">←</button><button class="cb" data-d="1" aria-label="Next">→</button></div></div></div>
+      </div>
+      <div class="stack rv"><span>CAD</span><span>Engineering drawings</span><span>CNC milling</span><span>Turning</span><span>±0.005 in tolerances</span></div>
+    </article>
+
+<!-- Fan -->
+    <article class="case">
+      <div class="chead hp rv">
+        <div><div class="when">Jun to Sep 2025</div><h3>Human-following fan</h3></div>
+        <p class="ctx">A 2.5 ft mobile fan that finds you and follows you, with an omnidirectional wheelbase, a pan and tilt servo gimbal and Qi wireless docking. Its vision system keeps the person in frame at a consistent apparent size.</p>
+      <figure class="cplate" aria-hidden="true"><img src="img/plate/fan-1.jpg" alt="" loading="lazy"><figcaption>FIG 08 · Tracking fan</figcaption></figure></div>
+      <div class="mets rv">
+        <div class="met"><b>~20</b><small>Custom parts I designed and printed</small><span class="tag m">Built</span></div>
+        <div class="met"><b>10+</b><small>Gimbal revisions</small></div>
+        <div class="met"><b>~40%</b><small>Less tracking jitter</small><span class="tag m">Tested</span></div>
+        <div class="met"><b>~86%</b><small>Airflow-targeting success</small><span class="tag m">Tested</span></div>
+      </div>
+      <details class="dc">
+        <summary><span class="dcplus" aria-hidden="true"></span>Design choices<small>Requirements, materials, CAD, mechanisms, DFM</small></summary>
+        <div class="dcg"><div class="dcc"><h5>Requirements</h5><ul><li><b>Follow a person and keep air on them.</b> The fan has to find someone, stay pointed at them as they move, and drive itself back to charge, all without the user doing anything.</li></ul></div><div class="dcc"><h5>Materials</h5><ul><li><b>PLA for every part.</b> PLA prints accurately and cheaply, which made 10+ gimbal revisions affordable. Loads are light, so correctly oriented PLA is strong enough.</li></ul></div><div class="dcc"><h5>Mechanisms</h5><ul><li><b>Omnidirectional wheelbase.</b> Omni wheels translate sideways without turning, so the camera and fan keep facing the person while the base repositions.</li><li><b>Pan-tilt servo gimbal.</b> Aiming is decoupled from driving. Small target movements are handled by the gimbal, which is faster and smoother than moving the whole robot.</li><li><b>Ball-bearing track for 180° rotation.</b> Bearings carry the head’s weight and remove the stick-slip friction that caused jitter in early versions. Together with tuning, jitter dropped ~40%.</li><li><b>Qi wireless docking.</b> No exposed contacts to align or corrode. The robot only needs to park roughly over the pad to charge.</li></ul></div><div class="dcc"><h5>Electronics and control</h5><ul><li><b>Raspberry Pi with OpenCV.</b> Enough compute for real-time person detection, and Python made the control loop fast to tune between revisions.</li><li><b>Keep the person at a constant apparent size.</b> Holding the target’s size in frame gives a distance cue from a single camera, so the fan keeps a consistent spacing without a depth sensor.</li></ul></div><div class="dcc"><h5>DFM and assembly</h5><ul><li><b>Self-locating inserts plus screws.</b> Male and female features align parts automatically and screws hold them, so the fan comes apart and goes back together for each revision.</li><li><b>Split parts, layers along load.</b> Parts larger than the bed were split at low-stress seams, and load paths were oriented so layers are not pulled apart.</li><li><b>Sockets designed into the parts.</b> Sensor and charging-port mounts are built into the printed parts, which removes loose brackets and keeps wiring tidy.</li></ul></div></div>
+      </details>
+      <div class="chap rv" data-t="des man">
+        <div><h4>Mechanical build</h4>
+          <p>Modeled about 20 custom parts in Fusion 360, printed them in PLA and assembled them, checking fit and clearance with calipers. I split oversized parts and oriented load-bearing features to avoid layer failures. Male and female inserts plus screw holes let it come apart and go back together easily, with sockets built in for the sensors and charging port.</p>
+          <p>The fan head sits on a gimbal, and a ball-bearing system in the base supports a track for 180° of rotation.</p>
+          <p>Over 10+ revisions I worked through bearing choice, supports, rotational clearance, mount stiffness, gimbal tolerances and backlash.</p></div>
+        <div class="carw"><div class="car" tabindex="0" aria-label="Image gallery"><figure class="shot"><img src="img/fan-1.jpg" alt="Fusion 360 model, fan head on the gimbal" loading="lazy"><figcaption>Fusion 360 model, fan head on the gimbal</figcaption></figure><figure class="shot"><img src="img/fan-2.jpg" alt="Back of the head and base sockets" loading="lazy"><figcaption>Back of the head and base sockets</figcaption></figure><figure class="shot"><img src="img/fan-section.jpg" alt="Section view of the base and bearing track" loading="lazy"><figcaption>Section view of the base and bearing track</figcaption></figure><figure class="shot"><img src="img/fan-print.jpg" alt="Human-following fan parts printing on an FDM printer" loading="lazy"><figcaption>Fan parts mid-print on the FDM printer</figcaption></figure><figure class="shot"><img src="img/fan-proto.jpg" alt="Cardboard prototype base with four mecanum wheels, DC gear motors, motor driver and Raspberry Pi" loading="lazy"><figcaption>Early prototype: mecanum drive base with motor driver and Pi</figcaption></figure></div><div class="carnav"><span class="cnt">3 items</span><button class="cb" data-d="-1" aria-label="Previous">←</button><button class="cb" data-d="1" aria-label="Next">→</button></div></div>
+      </div>
+      <div class="chap rv" data-t="rob">
+        <div><h4>Vision tracking and testing</h4>
+          <p>Wrote my own Python and OpenCV person-tracking loop on a Raspberry Pi to drive the gimbal.</p>
+          <p>Jitter dropped ~40% after the mechanical and control changes. I measured it by comparing the person's tracked position against the servo angle readings, as average side-to-side offset from image center, before and after. <span class="tag m">Tested</span></p>
+          <p>In repeated trials at different positions and distances, it hit ~86% airflow-targeting success, meaning the fan stayed pointed at the person and the air reached them. <span class="tag m">Tested</span></p></div>
+        <div><h4>Wireless charging and power</h4>
+          <p>The fan charges wirelessly through a pair of Qi inductive coils. The transmitter coil sets up an alternating magnetic field, and the receiver coil picks it up through the air gap; the receiver board then rectifies and regulates that into DC.</p>
+          <p>The receiver's output voltage sits below what the LiPo pack needs to charge, so I added a boost converter to step it up to the pack's charging voltage. That output then runs through a balance board, which monitors each cell in the series pack and keeps them charging evenly, so no single cell overcharges while the others lag. That protects the pack and keeps its usable capacity from drifting over repeated cycles.</p></div>
+        <div class="shots"><figure class="shot"><img src="img/fan-qi.jpg" alt="Qi transmitter and receiver coils with their driver and receiver boards" loading="lazy"><figcaption>Qi transmitter (left) and receiver (right) coils with their boards</figcaption></figure></div>
+      </div>
+      <div class="stack rv"><span>Fusion 360</span><span>PLA printing</span><span>Python</span><span>OpenCV</span><span>Raspberry Pi</span><span>Servo control</span><span>Qi charging</span></div>
+    </article>
+
+<!-- FlashBack -->
+    <article class="case">
+      <div class="chead hp rv">
+        <div><div class="when">Apr to May 2026</div><h3>FlashBack panoramic camera</h3></div>
+        <p class="ctx">An automated rotating panoramic photobooth with a touchscreen, lighting, QR sharing and thermal printing. As EECS lead I chose technical approaches, assigned tasks, tracked milestones, mentored teammates and coordinated with the other teams. We finished a working physical prototype.</p>
+      <figure class="cplate" aria-hidden="true"><img src="img/plate/fb-body.jpg" alt="" loading="lazy"><figcaption>FIG 09 · Photobooth</figcaption></figure></div>
+      <div class="mets rv">
+        <div class="met"><b>EECS lead</b><small>Electrical and software integration</small></div>
+        <div class="met"><b>within 3°</b><small>Base tilt after reinforcing</small><span class="tag m">Measured</span></div>
+        <div class="met"><b>Full</b><small>Panoramas from my stitching code</small><span class="tag m">Tested</span></div>
+      </div>
+      <details class="dc">
+        <summary><span class="dcplus" aria-hidden="true"></span>Design choices<small>Requirements, materials, CAD, mechanisms, DFM</small></summary>
+        <div class="dcg"><div class="dcc"><h5>Requirements</h5><ul><li><b>Smooth, repeatable rotation for stitching.</b> OpenCV feature matching needs consistent overlap between frames, so the mechanism had to stop at the same angles every time without shake.</li><li><b>Easy for a stranger to use.</b> A touchscreen, live preview, retake and instant print meant the hardware had to be reliable enough to run unattended at events.</li></ul></div><div class="dcc"><h5>Mechanisms</h5><ul><li><b>Ball-bearing ring under the platform.</b> Bearings carry the head’s axial load and stopped PLA rubbing on PLA, which made rotation smooth enough for clean stitches.</li><li><b>Servo-driven sweep with a set range.</b> A servo holds each capture angle precisely, and a user-set range fits different spaces without hardware changes.</li><li><b>Slotted, locking height tube.</b> Discrete slots give repeatable camera heights and are stiffer than a friction clamp, so the camera does not creep during a sweep.</li></ul></div><div class="dcc"><h5>CAD and geometry</h5><ul><li><b>Mass kept low in the base.</b> A low center of mass keeps the booth stable while the head rotates. Reinforcing the supports after an uneven-loading sag brought tilt within 3°.</li><li><b>Sliding service door.</b> The Pi, wiring and printer can be serviced without disassembling the chassis.</li></ul></div><div class="dcc"><h5>Materials</h5><ul><li><b>Printed PLA chassis.</b> No tooling cost, fast iteration on a large enclosure, and easy to reprint a damaged panel.</li></ul></div><div class="dcc"><h5>DFM and assembly</h5><ul><li><b>7-part chassis joined with 8 L-tabs.</b> A one-piece print would be large and failure-prone. Smaller parts fit standard printers, and tabs plus male/female joints make them self-aligning.</li><li><b>Brass heat-set inserts.</b> Screws directly into plastic strip out. Inserts survive repeated assembly. Tolerance problems were fixed by sanding and re-seating them.</li></ul></div></div>
+      </details>
+      <div class="chap rv" data-t="des">
+        <div><h4>Rotation and height mechanisms</h4>
+          <p>In SolidWorks I modeled the bearing housing, the ball-bearing rotating platform, the camera mounts and the slotted height adjustment that locks at several heights. The team printed 10+ chassis, bracket and enclosure parts. A one-piece chassis print was likely to fail, so it was split into 7 parts joined with 8 L-tabs and male and female connections. PLA rubbing against itself during rotation was fixed with a ball-bearing ring and a servo horn, and tolerance problems with heat inserts were fixed by sanding and re-soldering.</p>
+          <p>I tested the rotation and height hardware myself. Uneven loading made the chassis sag, so we reinforced the supports and got the base level within 3°. <span class="tag m">Measured</span></p></div>
+        <div class="carw"><div class="car" tabindex="0" aria-label="FlashBack build photos and videos"><figure class="shot"><img src="img/fb-final.jpg" alt="Divjot holding the finished FlashBack photobooth" loading="lazy"><figcaption>Final product: the finished FlashBack booth</figcaption></figure><figure class="shot"><img src="img/fb-photo-front.jpg" alt="Finished FlashBack booth, front view" loading="lazy"><figcaption>Front: touchscreen, buttons, printer and ring-light camera</figcaption></figure><figure class="shot"><img src="img/fb-photo-side.jpg" alt="FlashBack booth side view with cut-out DUEN lettering vents" loading="lazy"><figcaption>Side: cut-out lettering doubles as ventilation</figcaption></figure><figure class="shot"><img src="img/fb-photo-inside.jpg" alt="Inside the FlashBack booth through the back door: electronics shelf and battery pack" loading="lazy"><figcaption>Back door open: electronics shelf above, battery low for balance</figcaption></figure><figure class="shot"><video src="vid/fb-rotate.mp4" poster="vid/fb-rotate.jpg" autoplay muted loop playsinline preload="metadata" aria-label="The booth body rotating on its base"></video><figcaption>Body rotating on the bearing base</figcaption></figure><figure class="shot"><video src="vid/fb-height.mp4" poster="vid/fb-height.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Raising and lowering the camera head on the telescoping mast"></video><figcaption>Adjusting camera height on the telescoping mast</figcaption></figure><figure class="shot"><img src="img/fb-bearing-photo.jpg" alt="Printed bearing ring" loading="lazy" ><figcaption>Printed bearing ring</figcaption></figure></div></div>
+      </div>
+      <div class="chap rv" data-t="des">
+        <div><h4>The full CAD assembly</h4>
+          <p>The 10+ part team assembly has sockets for the sensors, a sliding door for getting at the electronics, a track system that carries the upper chassis, weight placed low in the base for balanced rotation, and a telescoping head for camera height. Scroll through the parts.</p></div>
+        <div><div class="carw"><div class="car" tabindex="0" aria-label="FlashBack CAD parts"><figure class="shot"><img src="img/fb-chassis-front.jpg" alt="Chassis front: screen, printer and buttons" loading="lazy"><figcaption>Chassis front: screen, printer and buttons</figcaption></figure><figure class="shot"><img src="img/fb-chassis-back.jpg" alt="Chassis back: hexcomb shelf and sliding door" loading="lazy"><figcaption>Chassis back: hexcomb shelf and sliding door</figcaption></figure><figure class="shot"><img src="img/fb-body.jpg" alt="Booth assembly in SolidWorks" loading="lazy"><figcaption>Booth assembly in SolidWorks</figcaption></figure><figure class="shot"><img src="img/fb-height-tube.jpg" alt="Slotted height-adjustment tube" loading="lazy"><figcaption>Slotted height-adjustment tube</figcaption></figure><figure class="shot"><img src="img/fb-base-ring.jpg" alt="Rotating base ring" loading="lazy"><figcaption>Rotating base ring</figcaption></figure><figure class="shot"><img src="img/fb-track.jpg" alt="Track that carries the upper chassis" loading="lazy"><figcaption>Track that carries the upper chassis</figcaption></figure><figure><img src="img/fb-body-2.jpg" alt="Side profile" loading="lazy"><figcaption>Side profile</figcaption></figure><figure><img src="img/fb-screen.jpg" alt="Touchscreen housing" loading="lazy"><figcaption>Touchscreen housing</figcaption></figure><figure><img src="img/fb-screen-back.jpg" alt="Inside the screen housing" loading="lazy"><figcaption>Inside the screen housing</figcaption></figure><figure><img src="img/fb-head.jpg" alt="Camera head" loading="lazy"><figcaption>Camera head</figcaption></figure><figure><img src="img/fb-head-back.jpg" alt="Camera head, back" loading="lazy"><figcaption>Camera head, back</figcaption></figure><figure><img src="img/fb-head-plate.jpg" alt="Camera mount plate" loading="lazy"><figcaption>Camera mount plate</figcaption></figure></div><div class="carnav"><button class="cb" data-d="-1" aria-label="Previous">←</button><button class="cb" data-d="1" aria-label="Next">→</button></div></div></div>
+      </div>
+      <div class="chap rv" data-t="rob">
+        <div><h4>Vision and controls</h4>
+          <p>Built and tested the OpenCV feature-matching stitching pipeline that produced complete panoramas on the Raspberry Pi 4 prototype. <span class="tag m">Tested</span></p>
+          <p>Connected the touchscreen UI to Python functions for servo sequencing with a user-set sweep range, timed capture, exposure, lighting, preview and retake, QR sharing and print-ready output. I also checked that the black and white thermal prints were legible under different lighting.</p></div>
+        <div class="carw"><div class="car" tabindex="0" aria-label="Image gallery"><figure class="shot"><img src="img/fb-pano.jpg" alt="Panorama print from the booth" loading="lazy"><figcaption>Panorama print from the booth</figcaption></figure><figure class="shot"><img src="img/fb-gui.jpg" alt="Touchscreen GUI with live feed" loading="lazy" ><figcaption>Touchscreen GUI with live feed</figcaption></figure><figure class="shot"><img src="img/fb-print.jpg" alt="Thermal print with QR code" loading="lazy"><figcaption>Thermal print with QR code</figcaption></figure><figure class="shot"><img src="img/fb-example-print.jpg" alt="Example thermal print from the booth with a dithered group photo and branded border" loading="lazy"><figcaption>Example print: dithered photo with branded border</figcaption></figure><figure class="shot"><img src="img/fb-pi.jpg" alt="Raspberry Pi 4 wiring" loading="lazy" ><figcaption>Raspberry Pi 4 wiring</figcaption></figure><figure class="shot"><img src="img/fb-breadboard.jpg" alt="Breadboard prototype wiring the Raspberry Pi GPIO to four colored push buttons" loading="lazy"><figcaption>Electrical prototyping: Pi GPIO to breadboard button controls</figcaption></figure><figure class="shot"><img src="img/fb-bench.jpg" alt="Divjot at the workbench with the FlashBack servo, wiring and test prints" loading="lazy"><figcaption>Debugging the prototype: servo, wiring and test prints on the bench</figcaption></figure><figure class="shot"><img src="img/fb-filter.jpg" alt="Booth touchscreen showing a filtered black and white test capture with copy count and QR and print options" loading="lazy"><figcaption>Testing the image filter code on the booth screen</figcaption></figure><figure class="shot"><img src="img/fb-camera.jpg" alt="Pi camera in its housing" loading="lazy" ><figcaption>Pi camera in its housing</figcaption></figure></div><div class="carnav"><span class="cnt">5 items</span><button class="cb" data-d="-1" aria-label="Previous">←</button><button class="cb" data-d="1" aria-label="Next">→</button></div></div>
+      </div>
+      <div class="stack rv"><span>SolidWorks</span><span>Raspberry Pi 4</span><span>Python</span><span>OpenCV</span><span>Servos</span><span>Touchscreen UI</span><span>Team lead</span></div>
+    </article>
+
+<!-- Telescope -->
+    <article class="case">
+      <div class="chead hp rv">
+        <div><div class="when">CAD project</div><h3>Telescope assembly</h3></div>
+        <p class="ctx">A 21-part assembly modeled to look and move like a real telescope. Mates reproduce its motion: the scope tilts up and down, the tripod legs move together to support the top, and the tube slides in its holder. I worked with the team to pass part dimensions back and forth so the parts assembled cleanly.</p>
+      <figure class="cplate" aria-hidden="true"><img src="img/plate/scope-1.jpg" alt="" loading="lazy"><figcaption>FIG 10 · Telescope</figcaption></figure></div>
+      <div class="mets rv">
+        <div class="met"><b>21</b><small>Parts in the assembly</small></div>
+        <div class="met"><b>3</b><small>Working motions set by mates</small></div>
+      </div>
+      <div class="chap rv" data-t="des"><div><h4>Motion study</h4><p>The mates in action: the scope tilts on its mount and the tube slides in its holder, the way the real telescope moves.</p></div><div class="carw"><div class="car" tabindex="0" aria-label="Telescope CAD and motion"><figure class="shot v2"><video src="vid/scope-move.mp4" poster="vid/scope-move.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Animation of the telescope assembly moving through its mated motions"></video><figcaption>Telescope assembly in motion</figcaption></figure><figure><img src="img/scope-1.jpg" alt="Assembled telescope" loading="lazy"><figcaption>Assembled telescope</figcaption></figure><figure><img src="img/scope-2.jpg" alt="Front view" loading="lazy"><figcaption>Front view</figcaption></figure><figure><img src="img/scope-3.jpg" alt="Tilted, legs extended" loading="lazy"><figcaption>Tilted, legs extended</figcaption></figure><figure><img src="img/scope-mount.jpg" alt="Exploded mount" loading="lazy"><figcaption>Exploded mount</figcaption></figure><figure><img src="img/scope-parts.jpg" alt="Holder and fasteners" loading="lazy"><figcaption>Holder and fasteners</figcaption></figure><figure><img src="img/scope-tube.jpg" alt="Tube and eyepiece parts" loading="lazy"><figcaption>Tube and eyepiece parts</figcaption></figure></div><div class="carnav"><span class="cnt">7 items</span><button class="cb" data-d="-1" aria-label="Previous">←</button><button class="cb" data-d="1" aria-label="Next">→</button></div></div></div>
+    </article>
+
+<!-- Parking Pal -->
+    <article class="case">
+      <div class="chead hp rv">
+        <div><div class="when">Feb to Mar 2025, ENG 3</div><h3>Parking Pal</h3></div>
+        <p class="ctx">A low-cost parking sensor built for ENG 3. Drivers spend about 17 hours a year hunting for spots, and smart-parking systems cost $100 to $500 per space. Parking Pal clips onto existing infrastructure, detects a car with an ultrasonic sensor, and shows drivers how many spots are open in each row on an LCD.</p>
+      <figure class="cplate" aria-hidden="true"><img src="img/plate/pp-proto.jpg" alt="" loading="lazy"><figcaption>FIG 11 · Prototype</figcaption></figure></div>
+      <div class="mets rv">
+        <div class="met"><b>6 ft</b><small>Detection range in testing</small><span class="tag m">Tested</span></div>
+        
+        <div class="met"><b>Arduino</b><small>Uno, HC-SR04 and LCD</small></div>
+      </div>
+      <details class="dc">
+        <summary><span class="dcplus" aria-hidden="true"></span>Design choices<small>Requirements, materials, CAD, mechanisms, DFM</small></summary>
+        <div class="dcg"><div class="dcc"><h5>Requirements</h5><ul><li><b>Cheap enough to put on every stall.</b> Commercial systems cost $100 to $500 per space, so the per-node cost had to be a small fraction of that.</li></ul></div><div class="dcc"><h5>Sensing</h5><ul><li><b>HC-SR04 ultrasonic.</b> Works on any car color and in any light, unlike infrared, costs a few dollars, and its range covers a stall. Tested to 6 ft on real cars.</li></ul></div><div class="dcc"><h5>Electronics</h5><ul><li><b>Arduino Uno.</b> Plenty of I/O for a sensor and an LCD, simple to program, and inexpensive, which keeps per-node cost low.</li></ul></div><div class="dcc"><h5>System architecture</h5><ul><li><b>Daisy-chained nodes, no central controller.</b> Each node passes data along the row, so a large lot does not need a home-run cable from every stall to one box. Cabling scales linearly with the lot.</li><li><b>Fault isolation and hot-swap.</b> Self-contained nodes mean one failure does not take the row offline, and a bad unit is replaced without shutting anything down.</li></ul></div><div class="dcc"><h5>DFM and assembly</h5><ul><li><b>3D-printed clip-on enclosure.</b> Clips onto existing parking infrastructure without drilling and shields the electronics from weather.</li></ul></div></div>
+      </details>
+      <div class="chap rv" data-t="rob des">
+        <div><h4>Prototype and testing</h4>
+          <p>Built the circuit around an Arduino Uno, an HC-SR04 ultrasonic distance sensor and an LCD, and housed it in a 3D-printed exterior. We ran functional tests on the sensor, tested it in a real parking lot, where it sensed cars up to 6 ft away, and got feedback on our demo video.</p>
+          <p>The scaled-up design daisy-chains self-contained sensor nodes with relays instead of one central controller, so a node can be hot-swapped without taking the lot offline.</p></div>
+        <div class="carw"><div class="car" tabindex="0" aria-label="Image gallery"><figure class="shot v2"><video src="vid/parking-pal-demo.mp4" poster="vid/parking-pal-demo.jpg" controls playsinline preload="metadata" aria-label="Parking Pal demo video"></video><figcaption>Demo video, 34 s (sound on)</figcaption></figure><figure class="shot"><img src="img/pp-proto.jpg" alt="Working prototype with the LCD" loading="lazy" ><figcaption>Working prototype with the LCD</figcaption></figure><figure class="shot"><img src="img/pp-circuit.jpg" alt="Circuit: Uno, HC-SR04 and LCD" loading="lazy"><figcaption>Circuit: Uno, HC-SR04 and LCD</figcaption></figure><figure class="shot"><img src="img/pp-flow.jpg" alt="Code flowchart" loading="lazy"><figcaption>Code flowchart</figcaption></figure></div><div class="carnav"><span class="cnt">5 items</span><button class="cb" data-d="-1" aria-label="Previous">←</button><button class="cb" data-d="1" aria-label="Next">→</button></div></div>
+      </div>
+      <div class="stack rv"><span>Arduino Uno</span><span>HC-SR04</span><span>LCD</span><span>3D printing</span></div>
+    </article>
+
+<!-- Blackjack -->
+    <article class="case">
+      <div class="chead hp rv">
+        <div><div class="when">Nov to Dec 2025, ENG 6</div><h3>Tilt-controlled blackjack</h3></div>
+        <p class="ctx">A blackjack game in MATLAB App Designer where you tilt to play: tilt left to hit, right to stand.</p>
+      <figure class="cplate" aria-hidden="true"><img src="img/plate/bj.jpg" alt="" loading="lazy"><figcaption>FIG 12 · Tilt controls</figcaption></figure></div>
+      <div class="chap rv" data-t="rob">
+        <div><h4>Game logic and UI</h4>
+          <p>Each round shuffles the deck, clears the hands, deals with sound and card animations, and hides the dealer's second card. The player turn reads tilt input and detects busts. The dealer turn reveals its cards and draws until the rules are met. The round then compares totals, plays sounds, shows a popup and restarts. Separate functions handle UI updates, card images, deal animations and sounds.</p></div>
+        <div class="shots"><figure class="shot"><img src="img/bj-ui.jpg" alt="Game screen mid-round" loading="lazy" ><figcaption>Game screen mid-round</figcaption></figure></div>
+      </div>
+      <div class="stack rv"><span>MATLAB</span><span>App Designer</span><span>Tilt input</span></div>
+    </article>
+
+<article class="case">
+      <div class="chead hp rv">
+        <div><div class="when">Ongoing</div><h3>Other CAD work</h3></div>
+        <p class="ctx">Parts I've modeled along the way, mostly for 3D printing and tolerance testing, and to learn every tool in Fusion and other CAD programs.</p>
+      <figure class="cplate" aria-hidden="true"><img src="img/plate/cad-desk-lamp.jpg" alt="" loading="lazy"><figcaption>FIG 13 · Desk lamp</figcaption></figure></div>
+      <div class="chap wide rv" data-t="des"><div class="carw"><div class="car" tabindex="0" aria-label="Other CAD parts"><figure><img src="img/cad-plate.jpg" alt="Perforated mounting plate" loading="lazy"><figcaption>Perforated mounting plate</figcaption></figure><figure><img src="img/cad-housing.jpg" alt="Multi-port connector housing" loading="lazy"><figcaption>Multi-port connector housing</figcaption></figure><figure><img src="img/cad-holder.jpg" alt="Curved holder bracket" loading="lazy"><figcaption>Curved holder bracket</figcaption></figure><figure><img src="img/cad-lamp.jpg" alt="Table lamp, rendered" loading="lazy"><figcaption>Table lamp, rendered</figcaption></figure><figure><img src="img/cad-desk-lamp.jpg" alt="Desk lamp with base tray" loading="lazy"><figcaption>Desk lamp with base tray</figcaption></figure></div><div class="carnav"><button class="cb" data-d="-1" aria-label="Previous">←</button><button class="cb" data-d="1" aria-label="Next">→</button></div></div>
+      </div>
+    </article>
+    </div>
+  </div>
+</section>
+
+<section class="band classroom" id="classroom">
+  <div class="wrap">
+    <div class="head rv"><h2>In the classroom</h2><p>Lab courses where I built, measured and debugged hardware on the bench, and wrote up the results.</p></div>
+
+<!-- Circuits -->
+    <article class="case">
+      <div class="chead hp rv">
+        <div><div class="when">ENG 100, UC Davis</div><h3>Circuits</h3></div>
+        <p class="ctx">Hands-on electronics lab. Over nine labs we built the blocks of a light meter, a photoresistor sensor through an op amp, filter and microcontroller to a 7-segment display, and tied them together as a final project.</p>
+      <figure class="cplate" aria-hidden="true"><img src="img/plate/opamp.jpg" alt="" loading="lazy"><figcaption>FIG 14 · Inverting amp</figcaption></figure></div>
+      <div class="chap rv"><div><h4>Final project signal chain</h4></div>
+        <div class="flow" aria-label="Light meter signal chain">
+          <div><b>Wheatstone bridge</b><small>Photoresistor sensor, about ±160 mV out</small></div>
+          <div><b>Difference amp</b><small>Gain of about 20 to fill 0 to 3.3 V</small></div>
+          <div><b>RC low-pass filter</b><small>Time constant tuned for noise rejection</small></div>
+          <div><b>Pico ADC</b><small>Analog voltage to 4-bit binary</small></div>
+          <div><b>7-segment decoder</b><small>Boolean logic drives the digit</small></div>
+        </div>
+      </div>
+      <div class="chap rv"><div><h4>Tools</h4>
+          <div class="stack"><span>Digital multimeter</span><span>Oscilloscope</span><span>Signal generator</span><span>DC power supply</span><span>Breadboarding</span><span>µA741 and LM6134 op amps</span><span>74LS00 logic ICs</span><span>Raspberry Pi Pico</span><span>Python (Thonny)</span></div></div>
+      </div>
+      <div class="chap rv"><div><h4>Skills</h4>
+          <ul>
+            <li>Designing op amp circuits for a target gain: inverting, non-inverting, summing, difference and buffer stages</li>
+            <li>Sensor circuits with a Wheatstone bridge and RC low-pass filtering for noise</li>
+            <li>Reading signals on the scope: amplitude, frequency, offset, triggering</li>
+            <li>Digital logic: truth tables, Karnaugh maps and Boolean logic coded on a microcontroller</li>
+            <li>Debugging breadboard circuits node by node</li>
+          </ul></div>
+      </div>
+      <div class="chap rv"><div><h4>What I learned</h4>
+          <p>How to predict a circuit by hand, then explain why the bench doesn't match: op amp offsets, rail saturation, source loading and component tolerance. And how to build a system in stages, verifying each block before connecting the next. I use the same approach on the electrical side of FlashBack and the human-following fan.</p></div>
+        <div class="shots"><figure class="shot"><img src="img/e100-bench.jpg" alt="Lab bench with Keysight waveform generator, digital multimeter, oscilloscope and triple-output DC power supply" loading="lazy"><figcaption>The bench: waveform generator, DMM, oscilloscope and triple DC supply</figcaption></figure><figure class="shot"><img src="img/e100-scope.jpg" alt="Oscilloscope showing an op amp input and output sine wave with measurements" loading="lazy"><figcaption>Op amp test: input (green) and output (yellow) with live measurements</figcaption></figure><figure class="shot"><video src="vid/e100-decoder.mp4" poster="vid/e100-decoder.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Turning the potentiometer steps the seven-segment display through digits"></video><figcaption>Counter circuit: turning the pot steps the Pico-driven 7-segment display</figcaption></figure></div>
+      </div>
+    </article>
+
+<!-- Materials -->
+    <article class="case">
+      <div class="chead hp rv">
+        <div><div class="when">ENG 45, UC Davis</div><h3>Properties of Materials</h3></div>
+        <p class="ctx">Intro materials science: how bonding, crystal structure, defects and processing set a material's properties. Labs covered tensile testing, building a phase diagram from cooling curves, and heat-treating brass.</p>
+      <figure class="cplate" aria-hidden="true"><img src="img/plate/materials.jpg" alt="" loading="lazy"><figcaption>FIG 15 · Stress and grains</figcaption></figure></div>
+      <div class="chap rv"><div><h4>Tools</h4>
+          <div class="stack"><span>Instron tensile tester</span><span>Hardness tester</span><span>Optical microscope</span><span>Annealing furnace</span><span>Thermocouples</span><span>Calipers</span><span>ImageJ</span><span>Excel</span></div></div>
+      </div>
+      <div class="chap rv"><div><h4>Skills</h4>
+          <ul>
+            <li>Turning tensile data into stress-strain curves and pulling out modulus, 0.2% offset yield, UTS, ductility and toughness</li>
+            <li>Building a binary phase diagram from cooling curves and reading eutectic points</li>
+            <li>Heat treating, imaging microstructure and measuring grain size</li>
+            <li>Comparing results to published data and tracing the error to the test setup</li>
+          </ul></div>
+      </div>
+      <div class="chap rv"><div><h4>What I learned</h4>
+          <p>Material choice comes down to structure: metals, polymers and ceramics behave differently because of how they're bonded. Processing matters just as much. Annealing brass grew its grains, which made it more ductile but weaker and softer. That trade-off is what I think about when choosing materials and print settings for my own parts.</p></div>
+        <div class="carw"><div class="car" tabindex="0" aria-label="ENG 45 lab work"><figure class="shot"><img src="img/e45-grain-350.jpg" alt="Brass grains after a 350 °C anneal" loading="lazy"><figcaption>Brass grains after a 350 °C anneal</figcaption></figure><figure class="shot"><img src="img/e45-grain-650.jpg" alt="Grain growth after a 650 °C anneal" loading="lazy"><figcaption>Grain growth after a 650 °C anneal</figcaption></figure><figure class="shot"><img src="img/e45-copper-ss.jpg" alt="Copper stress-strain curve from tensile testing" loading="lazy"><figcaption>Copper stress-strain curve from tensile testing</figcaption></figure><figure class="shot"><img src="img/e45-nylon-ss.jpg" alt="Nylon stress-strain curve" loading="lazy"><figcaption>Nylon stress-strain curve</figcaption></figure><figure class="shot"><img src="img/e45-bisn-phase.jpg" alt="Bi-Sn phase diagram from cooling curves" loading="lazy"><figcaption>Bi-Sn phase diagram from cooling curves</figcaption></figure><figure class="shot"><img src="img/e45-brass-650.jpg" alt="Annealed brass tensile test" loading="lazy"><figcaption>Annealed brass tensile test</figcaption></figure></div></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="band" id="skills">
+  <div class="wrap">
+    <div class="head rv"><h2>Tools I use</h2><p>Every tool here shows up in the work above.</p></div>
+  </div>
+  <div class="marq" aria-hidden="true"><div class="mtrack" id="mtrack"></div></div>
+  <div class="wrap" style="padding-inline:max(5vw,16px)">
+    <div class="kgrid" id="kgrid"></div>
+  </div>
+</section>
+
+<section class="stats band" id="impact">
+  <div class="wrap">
+    <div class="head rv"><h2>What my work delivered</h2><p>The measurable results behind the projects above: what actually changed once the parts were designed, simulated, built and tested.</p></div>
+    <div class="sgrid">
+      <div class="stat rv"><div class="num" data-to="30" data-suf="%">30%</div><div class="src">CHPS Lab · air sampler</div><p>Lighter DNA-collector assembly after FEA-guided material removal</p><span class="tag m">Measured</span></div>
+      <div class="stat rv" style="--d:.08s"><div class="num" data-to="50" data-pre="+" data-suf="%">+50%</div><div class="src">CHPS Lab · air sampler</div><p>More preservative reaching the sample cups after my outlet redesign</p><span class="tag m">Measured</span></div>
+      <div class="stat rv" style="--d:.16s"><div class="num" data-to="17" data-suf="/17">17/17</div><div class="src">Machined gyroscope</div><p>Critical gyroscope dimensions inside ±0.005 in</p><span class="tag m">Measured</span></div>
+      <div class="stat rv" style="--d:.24s"><div class="num" data-to="43" data-pre="~" data-suf="%">~43%</div><div class="src">Cavelle Energy · BOP</div><p>Lower peak stress at a BOP connection neck, now being implemented</p><span class="tag">Simulated</span></div>
+      <div class="stat rv" style="--d:.32s"><div class="num" data-to="92" data-pre="~" data-suf="%">~92%</div><div class="src">MediGo drone</div><p>Lower drag coefficient than a box baseline across 16 drone airframes</p><span class="tag">Simulated</span></div>
+    </div>
+    <div class="legend"><span><span class="tag m">Measured</span> tested on real hardware</span><span><span class="tag">Simulated</span> predicted by FEA, CFD or a model</span></div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <h2 class="rv">Let's work together.</h2>
+    <p class="rv">I'm looking for mechanical design, simulation and robotics internships. Email is the fastest way to reach me.</p>
+    <div class="row rv">
+      <a class="btn solid" href="mailto:divjot12purewal@gmail.com">divjot12purewal@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/divjot-purewal/">LinkedIn</a>
+      <a class="btn" href="Divjot_Purewal_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span>Divjot Purewal, Davis, CA</span><span>Measured results come from physical tests. Simulated results are predictions.</span></div></footer>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer"><div class="st"><img id="lbImg" alt=""></div><div class="cap" id="lbCap"></div><button class="x" id="lbX" aria-label="Close">✕</button><button class="pv" id="lbP" aria-label="Previous image">←</button><button class="nx" id="lbN" aria-label="Next image">→</button></div>
+
+<script>
+{
+const root=document.documentElement;
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!rm&&'IntersectionObserver' in window)root.classList.add('js');
+if(rm)document.querySelectorAll('video[autoplay]').forEach(v=>{v.removeAttribute('autoplay');v.pause();v.controls=true;});
+if('IntersectionObserver' in window&&!rm){const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){const p=v.play();if(p&&p.catch)p.catch(()=>{});}else v.pause();}));document.querySelectorAll('video[autoplay]').forEach(v=>vio.observe(v));}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* gear train */
+const M=10,K=0.42;
+const G=[{z:22,x:240,y:300,lab:'Simulate'}];
+const chain=[[0,-45,14,'Design'],[1,25,18,'Build'],[0,145,14,'Test']];
+chain.forEach(([p,th,z,lab])=>{const P=G[p],d=M*(P.z+z)/2,r=th*Math.PI/180;G.push({z,x:P.x+d*Math.cos(r),y:P.y+d*Math.sin(r),lab,p,th});});
+G[0].ph=0;G[0].dir=1;
+for(let i=1;i<G.length;i++){const g=G[i],P=G[g.p];g.ph=g.th+180+(P.z/g.z)*(g.th-P.ph)-180/g.z;g.dir=-P.dir;}
+const gearPath=z=>{const rp=M*z/2,ra=rp+M,rr=rp-1.25*M,pt=360/z,pts=[];
+  const at=(a,r)=>{const t=a*Math.PI/180;return (r*Math.cos(t)).toFixed(1)+' '+(r*Math.sin(t)).toFixed(1);};
+  for(let i=0;i<z;i++){const c=i*pt;pts.push(at(c-.5*pt,rr),at(c-.27*pt,rr),at(c-.15*pt,ra),at(c+.15*pt,ra),at(c+.27*pt,rr));}
+  return 'M'+pts.join(' L')+' Z';};
+const svg=document.getElementById('gears');
+svg.innerHTML=G.map((g,i)=>{const rp=M*g.z/2,hr=Math.max(34,rp*.45),d=.15*i;
+  return `<g transform="translate(${g.x.toFixed(1)} ${g.y.toFixed(1)})">
+    <circle class="cl" r="${rp}"/>
+    <g class="rot" data-i="${i}"><path class="ln" pathLength="1" d="${gearPath(g.z)}" style="animation-delay:${d}s"/>
+      <circle class="ln thin" pathLength="1" r="${(rp-1.25*M-10).toFixed(1)}" style="animation-delay:${d+.2}s"/>
+      ${[0,90,180,270].map(a=>`<line class="ln thin" pathLength="1" x1="${(hr*Math.cos(a*Math.PI/180)).toFixed(1)}" y1="${(hr*Math.sin(a*Math.PI/180)).toFixed(1)}" x2="${((rp-1.25*M-10)*Math.cos(a*Math.PI/180)).toFixed(1)}" y2="${((rp-1.25*M-10)*Math.sin(a*Math.PI/180)).toFixed(1)}" style="animation-delay:${d+.3}s"/>`).join('')}
+    </g>
+    <circle class="hub fade" r="${hr.toFixed(1)}"/>
+    <text class="fade" text-anchor="middle" y="5">${esc(g.lab)}</text></g>`;}).join('')+
+  `<g class="fade"><line class="cl" x1="20" y1="${G[0].y}" x2="620" y2="${G[0].y}"/></g>`;
+const rots=[...svg.querySelectorAll('.rot')];
+const setRot=t=>{rots.forEach((el,i)=>{const g=G[i];el.setAttribute('transform',`rotate(${(g.ph+g.dir*360*t/(g.z*K)).toFixed(2)})`);});};
+setRot(0);
+let run=!rm,t0=null,heroOn=true;
+const loop=ts=>{if(t0===null)t0=ts;if(heroOn)setRot((ts-t0)/1000);requestAnimationFrame(loop);};
+if(run)requestAnimationFrame(loop);
+
+const skills=[
+  ['Simulation',['ANSYS Mechanical','ANSYS Fluent','Static, modal and vibration FEA','Topology optimization','Stress probes','DPM and multiphase','Erosion modeling','External aero','Moisture transport','Fusion FEA','OpenRocket']],
+  ['Design',['SolidWorks','Fusion 360','Onshape','AutoCAD','ANSYS SpaceClaim','Assemblies','Mechanism design','Engineering drawings','GD&T','DFM/DFA']],
+  ['Manufacturing',['CNC G-code','CAM','Milling','Turning','Drill press','FDM printing','DfAM','Calipers and micrometer']],
+  ['Hardware and code',['Python','OpenCV','Raspberry Pi','Servo control','Sensor selection','Flight controllers and ESCs','Load cells','Excel BOMs','BigFix, Intune, JAMF']]
+];
+document.getElementById('kgrid').innerHTML=skills.map(([h,l],i)=>`<div class="kcol rv" style="--d:${i*.08}s"><h4>${esc(h)}</h4><div class="stack">${l.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`).join('');
+const mq=['ANSYS Fluent','SolidWorks','CNC G-code','OpenCV','Fusion 360','ANSYS Mechanical','Raspberry Pi','GD&T','Topology optimization','OpenRocket'];
+document.getElementById('mtrack').innerHTML=[...mq,...mq].map(x=>`<span>${esc(x)}</span>`).join('');
+
+const nm=document.getElementById('name');
+if(!rm){let i=0;nm.innerHTML=nm.textContent.split(' ').map(w=>`<span style="display:inline-block;white-space:nowrap">${[...w].map(c=>`<span class="ch" style="--i:${i++}">${esc(c)}</span>`).join('')}</span>`).join(' ');}
+
+const roles=['simulation','mechanical design','manufacturing','robotics'];
+const rEl=document.getElementById('role');
+if(!rm){let ri=0,ci=roles[0].length,del=true;
+  const tick=()=>{
+    if(del){ci--;if(ci<0){del=false;ri=(ri+1)%roles.length;ci=0;}}
+    else{ci++;if(ci>roles[ri].length){del=true;rEl.textContent=roles[ri];setTimeout(tick,1600);return;}}
+    rEl.textContent=roles[ri].slice(0,Math.max(ci,0));setTimeout(tick,del?40:75);};
+  setTimeout(tick,2600);}
+
+const cnt=el=>{const to=+el.dataset.to,pre=el.dataset.pre||'',suf=el.dataset.suf||'',t1=performance.now(),dur=1400;
+  const f=t=>{const p=Math.min((t-t1)/dur,1),e=1-(1-p)**3;el.textContent=pre+Math.round(to*e).toLocaleString('en-US')+suf;if(p<1)requestAnimationFrame(f);};requestAnimationFrame(f);};
+
+if(root.classList.contains('js')){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');const n=e.target.querySelector('.num');if(n)cnt(n);io.unobserve(e.target);}}),{rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+  const heroIO=new IntersectionObserver(es=>{heroOn=es[0].isIntersecting;});
+  heroIO.observe(document.querySelector('.hero'));
+}
+
+const fitNav=()=>document.querySelectorAll('.carw').forEach(w=>{const c=w.querySelector('.car');const over=c.scrollWidth>c.clientWidth+4;w.querySelectorAll('.cb').forEach(b=>b.hidden=!over);c.classList.toggle('fit',!over);});
+const navRO=new ResizeObserver(fitNav);document.querySelectorAll('.car').forEach(c=>navRO.observe(c));
+document.querySelectorAll('.carw').forEach(w=>{const c=w.querySelector('.car');const go=d=>c.scrollBy({left:d*(c.firstElementChild.getBoundingClientRect().width+12),behavior:rm?'auto':'smooth'});
+  w.querySelectorAll('.cb').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.d)));
+  c.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1);}if(e.key==='ArrowLeft'){e.preventDefault();go(-1);}});});
+const caret='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+const togs=[],ptogs=[];
+document.querySelectorAll('#experience .case, #projects .case, #classroom .case').forEach((c,i)=>{
+  const head=c.querySelector('.chead');const rest=[...c.children].filter(x=>x!==head);
+  if(!rest.length)return;
+  const body=document.createElement('div');body.className='cbody';body.id='xp-body-'+i;const inner=document.createElement('div');
+  rest.forEach(x=>inner.appendChild(x));body.appendChild(inner);c.appendChild(body);
+  const b=document.createElement('button');b.className='tgl';b.type='button';b.setAttribute('aria-controls',body.id);
+  const bb=document.createElement('button');bb.className='tgl tglb';bb.type='button';bb.setAttribute('aria-controls',body.id);bb.innerHTML=caret+'Collapse';
+  const bw=document.createElement('div');bw.className='tglbw';bw.appendChild(bb);inner.appendChild(bw);
+  const set=open=>{c.classList.toggle('closed',!open);b.setAttribute('aria-expanded',open);bb.setAttribute('aria-expanded',open);b.innerHTML=caret+(open?'Collapse':'Expand');};
+  set(false);b.addEventListener('click',()=>set(c.classList.contains('closed')));
+  bb.addEventListener('click',()=>{const top=c.getBoundingClientRect().top;set(false);if(top<0)c.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'});b.focus({preventScroll:true});});
+  head.firstElementChild.appendChild(b);(c.closest('#projects')?ptogs:c.closest('#classroom')?[]:togs).push(set);
+});
+const allb=document.getElementById('xpAll');
+[[allb,togs],[document.getElementById('prAll'),ptogs]].forEach(([btn,list])=>{if(!btn||!list.length)return;let open=false;btn.textContent='Expand all';btn.addEventListener('click',()=>{open=!open;list.forEach(f=>f(open));btn.textContent=open?'Collapse all':'Expand all';});});
+{
+  const lb=document.getElementById('lb'),li=document.getElementById('lbImg'),lc=document.getElementById('lbCap');
+  let set=[],idx=0,last=null;
+  const show=i=>{idx=(i+set.length)%set.length;const im=set[idx];li.src=im.getAttribute('src').replace('img/','img/full/');li.alt=im.alt;lc.textContent=im.alt;const n=document.createElement('span');n.textContent=(idx+1)+' / '+set.length;lc.appendChild(n);};
+  const open=im=>{const grp=im.closest('.car,.shots');set=grp?[...grp.querySelectorAll('img')]:[im];last=im;show(set.indexOf(im));lb.classList.add('on');document.body.style.overflow='hidden';document.getElementById('lbX').focus();};
+  const close=()=>{lb.classList.remove('on');document.body.style.overflow='';if(last)last.focus?.();};
+  document.querySelectorAll('.shot img,.car img').forEach(im=>{im.tabIndex=0;im.addEventListener('click',()=>open(im));im.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(im);}});});
+  document.getElementById('lbX').addEventListener('click',close);
+  document.getElementById('lbP').addEventListener('click',()=>show(idx-1));
+  document.getElementById('lbN').addEventListener('click',()=>show(idx+1));
+  lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('st'))close();});
+  addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(idx+1);if(e.key==='ArrowLeft')show(idx-1);});
+}
+const links=[...document.querySelectorAll('.links a')];
+const secIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>secIO.observe(s));
+
+const bar=document.getElementById('bar'),tls=[...document.querySelectorAll('.tl')],hero=document.querySelector('.hero');
+let ticking=false;
+const onScroll=()=>{const h=root.scrollHeight-innerHeight;bar.style.transform=`scaleX(${h>0?scrollY/h:0})`;
+  tls.forEach(tl=>{const r=tl.getBoundingClientRect();const p=Math.min(Math.max((innerHeight*.6-r.top)/r.height,0),1);tl.style.setProperty('--p',p.toFixed(3));});
+  if(!rm)hero.style.setProperty('--gy',(scrollY*.25).toFixed(1)+'px');ticking=false;};
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll);}},{passive:true});
+onScroll();
+
+const chips=[...document.querySelectorAll('.chip')];
+chips.forEach(c=>c.addEventListener('click',()=>{chips.forEach(x=>x.setAttribute('aria-pressed',x===c));const f=c.dataset.f;if(f==='all')delete document.body.dataset.f;else document.body.dataset.f=f;}));
+
+if(!rm&&matchMedia('(hover:hover)').matches){
+  const dr=document.getElementById('draw');
+  hero.addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;dr.style.transform=`translate(${(x*14).toFixed(1)}px,${(y*14).toFixed(1)}px)`;});
+  document.querySelectorAll('.btn').forEach(b=>{
+    b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${((e.clientX-r.left)/r.width-.5)*8}px,${((e.clientY-r.top)/r.height-.5)*8}px)`;});
+    b.addEventListener('pointerleave',()=>{b.style.transform='';});
+  });
+}
+}
+</script>
+</body>
+</html>
